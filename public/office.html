@@ -39,10 +39,11 @@ header{background:var(--sign);color:#fff;display:flex;align-items:center;gap:18p
 header button{height:46px;padding:0 14px;background:#ffffff1c;color:#fff;font-size:16px}
 
 /* 들어오기 */
-#gate{max-width:560px;margin:7vh auto 0;padding:0 20px}
+#gate{max-width:760px;margin:7vh auto 0;padding:0 20px}
 #gate form,#gate>div{background:var(--card);border-radius:18px;padding:30px;display:grid;gap:16px}
 #gate h2{font-size:26px}#gate label{display:grid;gap:6px}
 #gate .chk{display:flex;gap:10px;align-items:center}
+.scan{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}#pq{background:#fff;border-radius:14px;width:300px;height:300px}.scan ol{margin:0;padding-left:24px;font-size:19px;display:grid;gap:14px}@media(max-width:700px){.scan{grid-template-columns:1fr;justify-items:center}}
 .err{color:var(--redink)}
 
 /* 상황판 */
@@ -109,14 +110,16 @@ dialog>form,dialog>div{display:grid;gap:14px}dialog h2{font-size:23px}
 </header>
 
 <section id="gate" hidden>
-  <form id="join">
-    <h2>이 컴퓨터를 상황실로 쓰기</h2>
-    <p class="dim">처음 한 번만 하면 돼요. 휴대폰 앱의 팀방에서 보낸 초대 링크가 필요해요.</p>
+  <div id="pair"><h2>이 컴퓨터를 상황실로 쓰기</h2>
+    <div class="scan"><canvas id="pq" width="300" height="300" role="img" aria-label="휴대폰으로 비출 QR"></canvas><ol><li>휴대폰에서 <b>차량확인</b> 앱을 열어요.</li><li>차 번호를 비추듯이 카메라로 이 QR을 비춰요.</li><li>휴대폰에서 이 컴퓨터 이름을 누르면 바로 열려요.</li></ol></div>
+    <p class="err" id="pe1" role="alert" hidden></p><p class="dim">처음 한 번만 하면 돼요. 팀방을 만든 사람이나 승인자의 휴대폰(1.9.0 이상)이어야 해요.</p>
+    <button type="button" class="line" id="byLink">초대 링크로 들어가기</button></div>
+  <form id="join" hidden>
+    <h2>초대 링크로 들어가기</h2>
     <label>이 컴퓨터 이름<input id="jn" maxlength="12" placeholder="예) 주차사무실, 실장님" autocomplete="off" required></label>
     <label>초대 링크<input id="jl" placeholder="카톡으로 받은 링크를 붙여 넣으세요" autocomplete="off" required></label>
-    <label class="chk"><input type="checkbox" id="jv"> 보기만 하기 (지시하거나 고치지 않아요)</label>
     <p class="err" id="je" role="alert" hidden></p>
-    <button class="main">들어가기 신청</button>
+    <div class="row"><button type="button" class="line" id="byQr">QR로 들어가기</button><button class="main">들어가기 신청</button></div>
   </form>
   <div id="hold" hidden><h2>수락을 기다리고 있어요</h2><p>팀방을 만든 사람의 휴대폰에서 <b id="hn"></b>을 수락하면 이 화면이 저절로 바뀌어요.</p><button type="button" class="line" id="hx">신청 취소</button></div>
 </section>
@@ -166,7 +169,7 @@ dialog>form,dialog>div{display:grid;gap:14px}dialog h2{font-size:23px}
 
 <dialog id="opt"><div>
   <h2>설정</h2>
-  <label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="ov" style="flex:none"><span>보기만 하기 (실수로 고치지 않게)</span></label>
+  <label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="ov" style="flex:none"><span>보기만 하기 (이 컴퓨터에서 지시·수정 버튼을 숨겨요)</span></label>
   <label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="os" style="flex:none"><span>시간이 넘은 차가 생기면 소리 내기</span></label>
   <label><span class="dim">화면 색</span><select id="ot"><option value="">컴퓨터 설정대로</option><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
   <p class="dim" id="om"></p>
@@ -279,7 +282,7 @@ function again(my, code) { if (my !== turn) return; line?.close(); line = null; 
   setTimeout(() => { if (t === turn && room) listen(); }, [500, 2000, 5000, 10000, 20000][Math.min(fail, 5) - 1]); }
 /* 내보내진 것인지 물어보고, 확실할 때만 이 컴퓨터의 자료를 지움 */
 async function askOut() { const r = room; if (!r) return; try { const m = await get(`rooms/${r.rid}/members/${me.uid}`); if (m === null && room === r) out('팀방에서 나왔어요. 이 컴퓨터에 있던 자료는 지웠어요.'); } catch {} }
-function out(why) { turn++; line?.close(); line = null; room = wait = lock = null; base.clear(); cursor = 0; dirty.clear(); for (const k of ['room', 'wait', 'base', 'told']) store('office-' + k, null); for (const d of document.querySelectorAll('dialog[open]')) d.close(); show(); $('je').textContent = why; $('je').hidden = !why; }
+function out(why) { turn++; line?.close(); line = null; room = wait = lock = null; base.clear(); cursor = 0; dirty.clear(); for (const k of ['room', 'wait', 'base', 'told']) store('office-' + k, null); for (const d of document.querySelectorAll('dialog[open]')) d.close(); show(); for (const e of ['je', 'pe1']) { $(e).textContent = why; $(e).hidden = !why; } out.why = why; }
 
 /* 받은 줄. 나중에 고친 것이 남음. 이 화면에 안 쓰는 줄(방문 명단 등)은 메모리에 두지 않음 */
 let queue = Promise.resolve(), dirty = new Map(), fresh = new Map();
@@ -303,11 +306,24 @@ async function push() { if (pushing || !dirty.size || !room) return; pushing = t
 /* ---------- 들어오기 ---------- */
 const LINK = /(?:join[#/?]|office[#/?]|^)([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/;
 $('join').onsubmit = async e => { e.preventDefault(); const m = $('jl').value.trim().match(LINK), n = $('jn').value.trim(), bad = t => { $('je').textContent = t; $('je').hidden = false; }; if (!n) return bad('이 컴퓨터 이름을 적어 주세요.'); if (!m) return bad('초대 링크가 잘렸어요. 카톡에서 링크 전체를 다시 복사해 주세요.');
-  $('je').hidden = true; const b = $('join').querySelector('button'); b.disabled = true; opt.view = $('jv').checked; store('office-opt', opt);
+  $('je').hidden = true; const b = $('join').querySelector('button'); b.disabled = true;
   try { const l = await lockOf(m[2]); await pass(); await patch(`rooms/${m[1]}/wait/${me.uid}`, { n: await l.shut(n, 'name'), at: NOW }); wait = { rid: m[1], key: m[2], name: n }; store('office-wait', wait); history.replaceState(null, '', '/office'); show(); }
   catch (x) { bad(x.code ? '팀방이 없어졌거나 링크가 틀렸어요. 새 초대 링크를 받아 주세요.' : '인터넷 연결을 확인해 주세요.'); } b.disabled = false; };
 $('hx').onclick = async () => { const w = wait; wait = null; store('office-wait', null); show(); try { await drop(`rooms/${w.rid}/wait/${me.uid}`); } catch {} };
 async function knock() { const w = wait; if (!w) return; try { const m = await get(`rooms/${w.rid}/members/${me.uid}`); if (wait !== w) return; if (m) { room = w; wait = null; store('office-room', room); store('office-wait', null); return show(); } if (await get(`rooms/${w.rid}/wait/${me.uid}`) === null && wait === w) { out('팀방에서 받아 주지 않았어요. 만든 사람에게 물어봐 주세요.'); return; } } catch {} setTimeout(knock, 4000); }
+
+/* 휴대폰으로 QR을 비춰 들어오기: QR에는 이 컴퓨터의 자리와 한 번짜리 열쇠만 있음 */
+let link = false, pairing = null;
+const lib = () => self.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/qr.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
+function unpair() { pairing?.close(); pairing = null; clearTimeout(pair.t); }
+async function pair() { unpair(); if (room || wait || link) return; const bad = t => { $('pe1').textContent = t; $('pe1').hidden = !t; };
+  try { await pass(); await lib(); if (room || wait || link) return; const sec = b64(crypto.getRandomValues(new Uint8Array(32))), L = await lockOf(sec), q = qrcode(0, 'M'); q.addData(`CARPC1:${me.uid}.${sec}`); q.make();
+    const c = $('pq'), g = c.getContext('2d'), n = q.getModuleCount(), px = Math.floor(300 / (n + 6)), o = Math.floor((300 - n * px) / 2); g.fillStyle = '#fff'; g.fillRect(0, 0, 300, 300); g.fillStyle = '#000'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect(o + x * px, o + y * px, px, px);
+    try { await drop('pair/' + me.uid); } catch {} bad(out.why || '');
+    const s = pairing = new EventSource(await at('pair/' + me.uid)); s.addEventListener('put', async e => { const d = JSON.parse(e.data).data; if (typeof d !== 'string' || s !== pairing) return; const t = await L.open(d, 'pair' + me.uid); if (!t) return drop('pair/' + me.uid).catch(() => {}); const [rid, key, name] = JSON.parse(t); unpair(); room = { rid, key, name }; store('office-room', room); drop('pair/' + me.uid).catch(() => {}); show(); });
+    const re = () => { if (s === pairing) { unpair(); until = 0; pair.t = setTimeout(pair, 5000); } }; s.onerror = re; s.addEventListener('auth_revoked', re); s.addEventListener('cancel', re); }
+  catch { bad('인터넷 연결을 확인하고 있어요. 잠시 뒤 QR이 나와요.'); pair.t = setTimeout(pair, 5000); } }
+$('byLink').onclick = () => { link = true; show(); $('jn').focus(); }; $('byQr').onclick = () => { link = false; show(); };
 
 /* ---------- 상황판 ---------- */
 const recs = c => { const o = []; for (const [k, v] of base) if (k[0] === c && v.a) o.push([k, v]); return o; };
@@ -408,9 +424,9 @@ $('ox').onclick = () => $('opt').close();
 $('ol').onclick = async () => { if ($('ol').dataset.a !== '1') { $('ol').dataset.a = '1'; $('ol').textContent = '한 번 더 누르면 빠져요'; setTimeout(() => { $('ol').dataset.a = ''; $('ol').textContent = '이 컴퓨터 팀방에서 빠지기'; }, 3000); return; } try { await drop(`rooms/${room.rid}/members/${me.uid}`); out(''); } catch { $('ol').textContent = '인터넷 연결을 확인해 주세요'; } };
 let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('inst').hidden = false; }); $('inst').onclick = () => { ask?.prompt(); $('inst').hidden = true; };
 
-async function show() { $('gate').hidden = !!room; $('room').hidden = $('set').hidden = $('net').hidden = !room; $('join').hidden = !!wait; $('hold').hidden = !wait; look();
+async function show() { $('gate').hidden = !!room; $('room').hidden = $('set').hidden = $('net').hidden = !room; $('join').hidden = !!wait || !link; $('pair').hidden = !!wait || link; pair(); $('hold').hidden = !wait; look();
   if (wait) { $('hn').textContent = wait.name; knock(); } if (!room) return; lock = await lockOf(room.key); const b = load('office-base', null); if (b?.rid === room.rid) { cursor = b.cursor; for (const [k, j, m, by] of b.rows) try { base.set(k, { j, a: j && JSON.parse(j), m, by }); } catch {} for (const k of b.dirty || []) if (base.has(k)) dirty.set(k, 1); } draw(); listen(); }
-{ const m = location.hash.match(/^#([\w-]{22}\.[\w-]{43})$/); if (m && !room) $('jl').value = `${location.origin}/join#${m[1]}`; }
+{ const m = location.hash.match(/^#([\w-]{22}\.[\w-]{43})$/); if (m && !room) link = true, $('jl').value = `${location.origin}/join#${m[1]}`; }
 /* 30초마다 가볍게: 끊긴 연결 살피기, 안 보일 때의 시간 알림, 새 버전 */
 let etag = '', beat = 0;
 setInterval(async () => { if (room && live && Date.now() - heard > 9e4) again(turn, 0); if (room) lateCheck(); for (const [k, t] of fresh) if (Date.now() - t > 6e4) { fresh.delete(k); draw(); } if (++beat % 120 === 1) try { const r = await fetch('/office', { method: 'HEAD', cache: 'no-cache' }), e = r.ok ? r.headers.get('etag') : ''; if (e && etag && e !== etag && !dirty.size && !$('pno').value && !document.querySelector('dialog[open]')) location.reload(); if (e) etag = e; } catch {} }, 30000);

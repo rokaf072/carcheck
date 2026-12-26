@@ -1,6 +1,7 @@
 {
   "rules": {
     "codes": { ".read": false, ".write": false },
+    "pair": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && ((!data.exists() && newData.exists()) || auth.uid === $uid)", ".validate": "newData.isString() && newData.val().length < 600" } },
     "rooms": {
       "$rid": {
         ".read": "auth != null && data.child('members').child(auth.uid).exists()",
