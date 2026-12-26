@@ -1,0 +1,1 @@
+[{"relation": ["delegate_permission/common.handle_all_urls"], "target": {"namespace": "android_app", "package_name": "kr.woojin.carcheck", "sha256_cert_fingerprints": ["BD:03:E9:37:23:20:11:F7:82:B7:0E:4E:5B:C8:35:A2:21:F2:4B:A2:95:31:FE:02:E2:89:89:40:4D:98:DF:12"]}}]

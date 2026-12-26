@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>차량확인 팀방 초대</title><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/fonts.css"><style>
+/* 주차장 표지판: 파란 판, 흰 글씨 */
+:root{color-scheme:light dark;--bg:light-dark(#f1f5fa,#0e1a2b);--ink:light-dark(#13233a,#eaf1fa);--dim:light-dark(#53647c,#a3b4ca);--sign:light-dark(#1559b7,#12468f);--line:light-dark(#c9d5e4,#2c4060);--mark:#ffe14d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 RN,"Malgun Gothic",sans-serif}
+h1,h2,b,a.go{font-family:RB,"Malgun Gothic",sans-serif;font-weight:400}
+header{background:var(--sign);color:#fff;padding:34px 22px 28px}
+header div,main{max-width:520px;margin:auto}
+h1{margin:0 0 6px;font-size:32px;line-height:1.2}header p{margin:0}
+main{padding:24px 22px 48px}
+a.go{display:grid;place-items:center;min-height:58px;border-radius:12px;font-size:20px;text-decoration:none;background:var(--sign);color:#fff}
+a.go.two{background:none;border:2px solid var(--sign);color:var(--ink)}
+section{margin-bottom:28px}h2{font-size:21px;margin:0 0 8px}section p{margin:0 0 12px}
+ol{margin:12px 0 0;padding-left:22px;color:var(--dim);font-size:16px}li{margin:5px 0}
+.warn{background:var(--mark);color:#1d1a05;border-radius:10px;padding:10px 14px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:3px}[hidden]{display:none!important}
+</style></head>
+<body><header><div><h1>차량확인 팀방 초대</h1><p>명단과 조사를 팀원과 함께 봐요.</p></div></header><main>
+<p class="warn" id="bad" hidden>초대 링크가 잘렸어요. 카톡에 있는 링크를 다시 눌러 주세요.</p><p class="warn" id="ios" hidden>아이폰에서는 아직 들어올 수 없어요. 안드로이드 폰에서 열어 주세요.</p>
+<section><h2>1. 앱이 없으면 먼저 설치</h2><a class="go two" href="https://github.com/rokaf072/carcheck/releases/latest/download/carcheck.apk">앱 받기</a><ol><li>받은 뒤 아래쪽 알림이나 '내 파일 → 다운로드'에서 <b>carcheck.apk</b>를 눌러요.</li><li>"출처를 알 수 없는 앱" 안내가 나오면 <b>설정</b>에서 허용하고 돌아와 설치해요.</li><li>이미 쓰고 있으면 그대로 덮어 설치돼요. 기록은 남아 있어요.</li></ol></section>
+<section><h2>2. 팀방에 들어가기</h2><p>설치한 뒤 이 화면으로 돌아와 눌러 주세요. 이름을 적고 신청하면, 수락을 받은 뒤 들어가져요.</p><a class="go" id="open" href="#">앱에서 열기</a></section></main><script>{const k=(location.hash.slice(1).match(/^[A-Za-z0-9_-]{22}\.[A-Za-z0-9_-]{43}$/)||[])[0],i=/iPhone|iPad/.test(navigator.userAgent),o=document.getElementById('open');
+document.getElementById('bad').hidden=!!k;document.getElementById('ios').hidden=!i;if(k&&!i)o.href='intent://join/'+k+'#Intent;scheme=carcheck;package=kr.woojin.carcheck;end';else o.hidden=true}</script></body></html>
