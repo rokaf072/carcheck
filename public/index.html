@@ -44,7 +44,7 @@ h2{font-size:21px;margin:0 0 8px}
 #zones .chip{display:flex;height:46px;border:1.5px dashed var(--dim);border-radius:10px;font:18px RB,"Malgun Gothic",sans-serif;user-select:none;-webkit-user-select:none}
 #zones .chip span{display:grid;place-items:center;padding:0 6px 0 14px;cursor:grab;touch-action:none;border-radius:8px}
 #zones .chip button{height:auto;border:0;background:none;padding:0 12px 0 8px;color:var(--dim)}
-#zones .chip.drag{background:var(--sign);color:#fff;border-style:solid}#zones .chip.drag span{cursor:grabbing}
+#zones{position:relative}#zones .chip.drag{background:var(--sign);color:#fff;border-style:solid;z-index:5;box-shadow:0 10px 24px #0007;will-change:transform}#zones .chip.drag button{color:#fff}#zones .chip.drag span{cursor:grabbing}
 #zones button{height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
 #zones button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff}
 .step{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
@@ -2518,11 +2518,24 @@ function chip(z) {
   x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', z + ' 없애기'); x.onclick = () => { S.zones = S.zones.filter(o => o !== z); if (S.zone === z) S.zone = ''; keep(); zones(); rows(); };
   const done = () => { S.zones = [...$('zones').children].map(e => e.dataset.z); keep(); rows(); };
   n.onkeydown = e => { const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], i = S.zones.indexOf(z), k = i + d; if (!d || k < 0 || k >= S.zones.length) return; e.preventDefault(); S.zones.splice(i, 1); S.zones.splice(k, 0, z); keep(); zones(); rows(); $('zones').children[k].firstChild.focus(); };
-  n.onpointerdown = e => { if (e.button) return; e.preventDefault(); n.focus(); c.classList.add('drag');
-    const move = m => { if (m.pointerId !== e.pointerId) return; const o = [...$('zones').children].find(t => { const b = t.getBoundingClientRect(); return t !== c && m.clientX >= b.left && m.clientX <= b.right && m.clientY >= b.top && m.clientY <= b.bottom; }); if (!o) return;
-      const b = o.getBoundingClientRect(), late = m.clientX > b.left + b.width / 2; if (late ? o.nextSibling !== c : o.previousSibling !== c) late ? o.after(c) : o.before(c); };
-    const end = m => { if (m.pointerId !== e.pointerId) return; document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', end); document.removeEventListener('pointercancel', end); c.classList.remove('drag'); done(); };
-    document.addEventListener('pointermove', move); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); };
+  n.onpointerdown = e => { if (e.button || c.classList.contains('drag')) return; e.preventDefault(); n.focus();
+    const box = $('zones'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches, r0 = c.getBoundingClientRect(), gx = e.clientX - r0.left, gy = e.clientY - r0.top; let px = e.clientX, py = e.clientY;
+    c.classList.add('drag');
+    /* 잡은 칸은 손을 따라가고, 원래 자리는 들어갈 빈자리로 남음 */
+    const follow = () => { const b = box.getBoundingClientRect(); c.style.transform = `translate(${px - gx - b.left - c.offsetLeft}px,${py - gy - b.top - c.offsetTop}px) scale(1.06)`; };
+    /* 자리를 옮기고, 비켜나는 칸들은 있던 곳에서 스르륵 */
+    const put = f => { const list = [...box.children].filter(o => o !== c), was = list.map(o => { const r = o.getBoundingClientRect(); return [r.left, r.top]; }); f(); list.forEach((o, k) => { o.getAnimations().forEach(a => a.cancel()); const r = o.getBoundingClientRect(), dx = was[k][0] - r.left, dy = was[k][1] - r.top; if ((dx || dy) && !calm) o.animate([{ transform: `translate(${dx}px,${dy}px)` }, { transform: 'none' }], { duration: 200, easing: 'cubic-bezier(.2,.8,.3,1)' }); }); };
+    const seek = () => { const b = box.getBoundingClientRect(), x = px - gx - b.left + c.offsetWidth / 2, y = py - gy - b.top + c.offsetHeight / 2, all = [...box.children], me = all.indexOf(c);
+      const row = all.filter(o => o !== c && y >= o.offsetTop - 4 && y <= o.offsetTop + o.offsetHeight + 4); if (!row.length) return;
+      const same = Math.abs(row[0].offsetTop - c.offsetTop) < 4, o = row.find(t => x >= t.offsetLeft - 4 && x <= t.offsetLeft + t.offsetWidth + 4);
+      if (o) { const mid = o.offsetLeft + o.offsetWidth / 2, later = all.indexOf(o) > me;
+        if (same) { if (later && x > mid) put(() => o.after(c)); else if (!later && x < mid) put(() => o.before(c)); }
+        else put(() => x > mid ? o.after(c) : o.before(c)); }
+      else { const l = row[row.length - 1]; if (x > l.offsetLeft + l.offsetWidth && !(same && me > all.indexOf(l)) && l.nextSibling !== c) put(() => l.after(c)); } };
+    const move = m => { if (m.pointerId !== e.pointerId) return; px = m.clientX; py = m.clientY; seek(); follow(); };
+    const end = m => { if (m.pointerId !== e.pointerId) return; for (const t of ['pointermove', 'pointerup', 'pointercancel']) document.removeEventListener(t, t === 'pointermove' ? move : end);
+      const from = c.style.transform; c.style.transform = ''; const stop = () => c.classList.remove('drag'); if (calm) stop(); else c.animate([{ transform: from }, { transform: 'none' }], { duration: 180, easing: 'ease-out' }).onfinish = stop; done(); };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); follow(); };
   c.append(n, x); return c;
 }
 function zones() {
