@@ -41,6 +41,10 @@ header input::placeholder{color:#ffffffc4}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;padding-block:24px 40px;align-items:start}
 h2{font-size:21px;margin:0 0 8px}
 #zones{display:flex;flex-wrap:wrap;gap:8px}#zones+form{margin-top:10px}
+#zones .chip{display:flex;height:46px;border:1.5px dashed var(--dim);border-radius:10px;font:18px RB,"Malgun Gothic",sans-serif;user-select:none;-webkit-user-select:none}
+#zones .chip span{display:grid;place-items:center;padding:0 6px 0 14px;cursor:grab;touch-action:none;border-radius:8px}
+#zones .chip button{height:auto;border:0;background:none;padding:0 12px 0 8px;color:var(--dim)}
+#zones .chip.drag{background:var(--sign);color:#fff;border-style:solid}#zones .chip.drag span{cursor:grabbing}
 #zones button{height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:18px}
 #zones button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:#fff}
 .step{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
@@ -49,6 +53,7 @@ h2{font-size:21px;margin:0 0 8px}
 .top{display:flex;justify-content:space-between;align-items:start}
 .top button{border:0;background:none;color:var(--dim);height:44px;margin-top:-8px;font-size:16px}
 #more{display:grid;grid-template-columns:minmax(0,220px) auto;gap:8px;justify-content:start}
+#more .hint{grid-column:1/-1;margin:0}
 #more button{border:0;border-radius:10px;background:var(--soft);padding:0 16px}
 .add{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px}
 #at{display:grid;place-items:center;padding:0 14px;border-radius:10px;background:var(--soft);font:20px RB,"Malgun Gothic",sans-serif;white-space:nowrap}
@@ -74,7 +79,7 @@ h2{font-size:21px;margin:0 0 8px}
   <div class="step" id="s1">
     <div class="top"><h2 id="t1"><i>1</i> 위치</h2><button type="button" id="edit" aria-expanded="false">위치 고치기</button></div>
     <div id="zones" role="group" aria-labelledby="t1"></div>
-    <form id="more" hidden><input id="newzone" maxlength="12" aria-label="새 위치 이름" placeholder="새 위치 이름"><button>더하기</button></form>
+    <form id="more" hidden><input id="newzone" maxlength="12" aria-label="새 위치 이름" placeholder="새 위치 이름"><button>더하기</button><p class="hint">이름을 끌면 순서가 바뀌고, ✕를 누르면 없어져요.</p></form>
   </div>
   <div class="step" id="s2">
     <h2 id="t2"><i>2</i> 차량번호</h2>
@@ -2506,10 +2511,22 @@ async function draw() {
   $('pic').src = picture(list, good.length); $('pic').hidden = false; $('empty').hidden = true;
 }
 let editing = false;
+/* 고치는 중의 위치 하나: 이름을 끌면 순서가 바뀌고, ✕를 누르면 없어짐 */
+function chip(z) {
+  const c = document.createElement('div'), n = document.createElement('span'), x = document.createElement('button');
+  c.className = 'chip'; c.dataset.z = z; n.textContent = z; n.tabIndex = 0; n.setAttribute('role', 'button'); n.setAttribute('aria-label', `${z}, 끌거나 화살표 키로 순서 바꾸기`);
+  x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', z + ' 없애기'); x.onclick = () => { S.zones = S.zones.filter(o => o !== z); if (S.zone === z) S.zone = ''; keep(); zones(); rows(); };
+  const done = () => { S.zones = [...$('zones').children].map(e => e.dataset.z); keep(); rows(); };
+  n.onkeydown = e => { const d = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[e.key], i = S.zones.indexOf(z), k = i + d; if (!d || k < 0 || k >= S.zones.length) return; e.preventDefault(); S.zones.splice(i, 1); S.zones.splice(k, 0, z); keep(); zones(); rows(); $('zones').children[k].firstChild.focus(); };
+  n.onpointerdown = e => { if (e.button) return; e.preventDefault(); n.focus(); c.classList.add('drag');
+    const move = m => { if (m.pointerId !== e.pointerId) return; const o = [...$('zones').children].find(t => { const b = t.getBoundingClientRect(); return t !== c && m.clientX >= b.left && m.clientX <= b.right && m.clientY >= b.top && m.clientY <= b.bottom; }); if (!o) return;
+      const b = o.getBoundingClientRect(), late = m.clientX > b.left + b.width / 2; if (late ? o.nextSibling !== c : o.previousSibling !== c) late ? o.after(c) : o.before(c); };
+    const end = m => { if (m.pointerId !== e.pointerId) return; document.removeEventListener('pointermove', move); document.removeEventListener('pointerup', end); document.removeEventListener('pointercancel', end); c.classList.remove('drag'); done(); };
+    document.addEventListener('pointermove', move); document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end); };
+  c.append(n, x); return c;
+}
 function zones() {
-  $('zones').replaceChildren(...[...S.zones, ...(editing ? [] : [NONE])].map(z => { const b = document.createElement('button'); b.type = 'button'; b.textContent = editing ? z + '  ✕' : z;
-    if (editing) { b.setAttribute('aria-label', z + ' 없애기'); b.onclick = () => { S.zones = S.zones.filter(o => o !== z); if (S.zone === z) S.zone = ''; keep(); zones(); rows(); }; }
-    else { b.setAttribute('aria-pressed', z === S.zone); b.onclick = () => { S.zone = z; keep(); zones(); $('plate').focus(); }; } return b; }));
+  $('zones').replaceChildren(...(editing ? S.zones.map(chip) : [...S.zones, NONE].map(z => { const b = document.createElement('button'); b.type = 'button'; b.textContent = z; b.setAttribute('aria-pressed', z === S.zone); b.onclick = () => { S.zone = z; keep(); zones(); $('plate').focus(); }; return b; })));
   $('more').hidden = !editing; $('edit').textContent = editing ? '다 고쳤어요' : '위치 고치기'; $('edit').setAttribute('aria-expanded', editing);
   $('at').textContent = S.zone || '위치 먼저'; $('at').classList.toggle('no1', !S.zone); $('plate').placeholder = S.zone ? '114마 4956' : '';
 }
