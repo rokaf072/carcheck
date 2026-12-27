@@ -1,12 +1,14 @@
 {
   "rules": {
     "codes": { ".read": false, ".write": false },
+    "nums": { "$n": { ".read": "auth != null", ".write": "auth != null && (!data.exists() || !root.child('rooms').child(data.val()).child('owner').exists() || root.child('rooms').child(data.val()).child('owner').val() === auth.uid) && (!newData.exists() || newData.parent().parent().child('rooms').child(newData.val()).child('owner').val() === auth.uid)", ".validate": "$n.matches(/^[0-9]{6}$/) && newData.isString() && newData.val().length < 40" } },
     "pair": { "$uid": { ".read": "auth != null && auth.uid === $uid", ".write": "auth != null && ((!data.exists() && newData.exists()) || auth.uid === $uid)", ".validate": "newData.isString() && newData.val().length < 600" } },
     "rooms": {
       "$rid": {
         ".read": "auth != null && data.child('members').child(auth.uid).exists()",
         ".write": "auth != null && !newData.exists() && data.child('owner').val() === auth.uid",
         "owner": { ".write": "auth != null && !data.exists() && newData.val() === auth.uid && newData.parent().child('code').isString() && root.child('codes').child(newData.parent().child('code').val()).exists()" },
+        "num": { ".write": "auth != null && data.parent().child('owner').val() === auth.uid", ".validate": "newData.isString() && newData.val().matches(/^[0-9]{6}$/)" },
         "code": { ".write": "auth != null && ((!data.exists() && !data.parent().exists() && newData.parent().child('owner').val() === auth.uid) || (!newData.exists() && data.parent().child('owner').val() === auth.uid))", ".validate": "newData.isString() && newData.val().length < 40" },
         "members": {
           "$uid": {

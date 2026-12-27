@@ -36,6 +36,7 @@ header{background:var(--sign);color:#fff;display:flex;align-items:center;gap:18p
 #net{display:flex;align-items:center;gap:8px;font-size:16px;background:#ffffff1c;border-radius:10px;height:46px;padding:0 14px;white-space:nowrap}
 #net::before{content:"";width:11px;height:11px;border-radius:50%;background:#5fe39a}
 #net.off{background:var(--mark);color:#1d1a05}#net.off::before{background:#c42b1c}
+nav{display:flex;gap:4px;background:#ffffff1c;border-radius:10px;padding:4px}nav a{color:#fff;text-decoration:none;font:17px/38px RB,"Malgun Gothic",sans-serif;padding:0 14px;border-radius:7px;white-space:nowrap}nav a[aria-current]{background:#fff;color:#1d3a72}
 header button{height:46px;padding:0 14px;background:#ffffff1c;color:#fff;font-size:16px}
 
 /* 들어오기 */
@@ -44,14 +45,18 @@ header button{height:46px;padding:0 14px;background:#ffffff1c;color:#fff;font-si
 #gate h2{font-size:26px}#gate label{display:grid;gap:6px}
 #gate .chk{display:flex;gap:10px;align-items:center}
 .scan{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}#pq{background:#fff;border-radius:14px;width:300px;height:300px}.scan ol{margin:0;padding-left:24px;font-size:19px;display:grid;gap:14px}@media(max-width:700px){.scan{grid-template-columns:1fr;justify-items:center}}
+.picks{display:flex;gap:8px;flex-wrap:wrap}.picks button{height:46px;padding:0 16px;border:1.5px solid var(--line)}#nb{height:72px;font:38px RB,"Malgun Gothic",sans-serif;letter-spacing:6px;text-align:center}#num .main{height:58px;font-size:21px}.sign{font:64px/1 RB,"Malgun Gothic",sans-serif;text-align:center;padding:14px;background:var(--soft);border-radius:14px}
 .err{color:var(--redink)}
 
 /* 상황판 */
 #room{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:18px;padding:18px 24px 24px;align-items:start}
 .view #room{grid-template-columns:minmax(0,1fr)}.view #side{display:none}
-#sum{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-radius:16px;overflow:hidden}
+#qb{display:block;width:100%;background:#ffd34d;color:#1d1a05;border-radius:14px;padding:14px 20px;font-size:21px;text-align:left;margin-bottom:14px}
+#ql{display:grid;gap:12px;max-height:60vh;overflow:auto}.qr{border-radius:14px;background:var(--soft);padding:14px;display:grid;gap:10px}.qr .top{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qr .pl{flex:1}.qr .do{display:flex;gap:7px;flex-wrap:wrap}.qr .do button{height:44px;padding:0 14px;background:var(--sign);color:#fff}.qr form{flex:1 1 230px;display:flex;gap:7px}.qr form button{background:none;border:1.5px solid var(--sign);color:var(--ink)}.qr input{height:44px}.qr.all{background:none;border:1.5px solid var(--line)}#desk{width:min(780px,calc(100vw - 32px));border-top:9px solid #f5b81c}#desk h2{font-size:27px}
+#sum{display:grid;grid-template-columns:repeat(6,1fr);background:var(--card);border-radius:16px;overflow:hidden}
 #sum div{padding:13px 20px 11px;border-right:1.5px solid var(--line)}#sum div:last-child{border:0}
 #sum span{font-size:16px;color:var(--dim);display:block}#sum b{font-size:42px;line-height:1.1}#sum small{font-size:18px;margin-left:3px}
+#sum .odd.on{background:#ffd34d;color:#1d1a05}#sum .odd.on span{color:#1d1a05}
 #sum .hot{background:var(--red);color:#fff}#sum .hot span{color:#fff}
 .board{background:var(--card);border-radius:16px;margin-top:14px;overflow:hidden}
 .bar{display:flex;align-items:center;gap:12px;padding:12px 16px 12px 20px;border-bottom:1.5px solid var(--line)}
@@ -63,10 +68,12 @@ header button{height:46px;padding:0 14px;background:#ffffff1c;color:#fff;font-si
 .list li{min-height:62px;border-top:1.5px solid var(--line);cursor:pointer;content-visibility:auto;contain-intrinsic-size:auto 62px}
 .list li:hover{background:var(--soft)}
 .list li.late{background:var(--redbg);box-shadow:inset 7px 0 var(--red)}
+.list li.odd{background:light-dark(#fff6d9,#33290c);box-shadow:inset 7px 0 #f5b81c}.list li.odd.over{background:light-dark(#ffe28a,#54420d)}.st.odd b{background:#f5b81c;color:#1d1a05}.sec p{margin:0;font:15px RN,sans-serif;color:var(--dim)}
 .list li.new{box-shadow:inset 7px 0 var(--mark)}
 .no{display:inline-block;background:#fff;color:#15181a;border:2.5px solid #20262a;border-radius:8px;font:23px/1 RB,"Malgun Gothic",sans-serif;padding:8px 12px 7px;white-space:nowrap}
 .no.ev,#spots .ev{background:#86cdf5;color:#15181a}.no.hire,#spots .hire{background:#ffc917;color:#15181a}.no small,#spots small{font-size:.72em}
 .no.dis::before,#spots .dis::before{content:"\267F\FE0E";background:#1559b7;color:#fff;border-radius:4px;padding:2px 5px;margin-right:7px;font:.85em "Segoe UI Symbol","Noto Sans Symbols",sans-serif}
+.en small{display:block;color:var(--dim);font-size:15px;line-height:1.2}
 .pl{font-size:19px;line-height:1.3}.pl small{display:block;color:var(--dim);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .el{font:22px RB,"Malgun Gothic",sans-serif;contain:layout paint;white-space:nowrap;overflow:hidden}
 .late .el{color:var(--redink)}.el.soon{color:light-dark(#9a5b00,#ffc25c)}.el i{font-style:normal;font-size:16px;font-family:RN,sans-serif;color:var(--dim)}
@@ -96,13 +103,14 @@ dialog>form,dialog>div{display:grid;gap:14px}dialog h2{font-size:23px}
 #warn{border-top:9px solid var(--red)}#warn h2{color:var(--redink);font-size:27px}
 #wl{display:grid;gap:9px;max-height:46vh;overflow:auto}#wl p{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--redbg);border-radius:12px;padding:12px 14px}
 @media(max-width:1180px){#room{grid-template-columns:minmax(0,1fr);padding:14px}#side{position:static;order:-1}#sum b{font-size:32px}}
-@media(max-width:820px){header{flex-wrap:wrap;padding:12px 14px;gap:10px}#sum{grid-template-columns:repeat(3,1fr)}#sum div{border-bottom:1.5px solid var(--line);padding:9px 12px}.cols{display:none}.g{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:10px 14px}.list li{min-height:0}.en{font-size:15px}.el{grid-column:2}.st{grid-column:1/-1}.bar{flex-wrap:wrap}.name h1{font-size:21px}}
+@media(max-width:820px){nav{order:3}header{flex-wrap:wrap;padding:12px 14px;gap:10px}#sum{grid-template-columns:repeat(3,1fr)}#sum div{border-bottom:1.5px solid var(--line);padding:9px 12px}.cols{display:none}.g{grid-template-columns:auto minmax(0,1fr);gap:6px 12px;padding:10px 14px}.list li{min-height:0}.en{font-size:15px}.el{grid-column:2}.st{grid-column:1/-1}.bar{flex-wrap:wrap}.name h1{font-size:21px}}
 @media print{header button,#net,#side,.bar button,.bar input{display:none!important}#room{display:block}.list li{content-visibility:visible;break-inside:avoid}}
 </style>
 </head>
 <body>
 <header>
   <div class="name"><img src="/logo.png" alt="SBS" width="84" height="36"><h1>주차 상황실</h1></div>
+  <nav><a href="/office" aria-current="page">상황실</a><a href="/">조사요청서</a></nav>
   <div id="net" class="off" role="status" hidden>연결하는 중</div>
   <div id="clock"><b></b><span></span></div>
   <button type="button" id="inst" hidden>컴퓨터에 설치</button>
@@ -110,23 +118,27 @@ dialog>form,dialog>div{display:grid;gap:14px}dialog h2{font-size:23px}
 </header>
 
 <section id="gate" hidden>
-  <div id="pair"><h2>이 컴퓨터를 상황실로 쓰기</h2>
-    <div class="scan"><canvas id="pq" width="300" height="300" role="img" aria-label="휴대폰으로 비출 QR"></canvas><ol><li>휴대폰에서 <b>차량확인</b> 앱을 열어요.</li><li>차 번호를 비추듯이 카메라로 이 QR을 비춰요.</li><li>휴대폰에서 이 컴퓨터 이름을 누르면 바로 열려요.</li></ol></div>
-    <p class="err" id="pe1" role="alert" hidden></p><p class="dim">처음 한 번만 하면 돼요. 팀방을 만든 사람이나 승인자의 휴대폰(1.9.0 이상)이어야 해요.</p>
-    <button type="button" class="line" id="byLink">초대 링크로 들어가기</button></div>
-  <form id="join" hidden>
-    <h2>초대 링크로 들어가기</h2>
-    <label>이 컴퓨터 이름<input id="jn" maxlength="12" placeholder="예) 주차사무실, 실장님" autocomplete="off" required></label>
-    <label>초대 링크<input id="jl" placeholder="카톡으로 받은 링크를 붙여 넣으세요" autocomplete="off" required></label>
-    <p class="err" id="je" role="alert" hidden></p>
-    <div class="row"><button type="button" class="line" id="byQr">QR로 들어가기</button><button class="main">들어가기 신청</button></div>
+  <form id="num" autocomplete="off">
+    <h2>주차 상황실 들어가기</h2>
+    <label>이 컴퓨터 이름<input id="nn" maxlength="12" placeholder="예) 주차사무실" required></label>
+    <div class="picks" id="np"><button type="button">주차사무실</button><button type="button">실장님</button><button type="button">대장님</button></div>
+    <label>방 번호 6자리<input id="nb" inputmode="numeric" maxlength="8" placeholder="000 000" required></label>
+    <p class="err" id="pe1" role="alert" hidden></p>
+    <button class="main">들어가기</button>
+    <p class="dim">방 번호는 팀방을 만든 사람의 휴대폰 '차량확인' 앱에서 위쪽 '팀방'을 누르면 보여요. 처음 한 번만 넣으면 돼요.</p>
+    <button type="button" class="line" id="toQr">번호 대신 휴대폰으로 QR 비추기</button>
   </form>
-  <div id="hold" hidden><h2>수락을 기다리고 있어요</h2><p>팀방을 만든 사람의 휴대폰에서 <b id="hn"></b>을 수락하면 이 화면이 저절로 바뀌어요.</p><button type="button" class="line" id="hx">신청 취소</button></div>
+  <div id="pair" hidden><h2>휴대폰으로 QR 비추기</h2>
+    <div class="scan"><canvas id="pq" width="300" height="300" role="img" aria-label="휴대폰으로 비출 QR"></canvas><ol><li>휴대폰에서 <b>차량확인</b> 앱을 열어요.</li><li>차 번호를 비추듯이 카메라로 이 QR을 비춰요.</li><li>휴대폰에서 이 컴퓨터 이름을 누르면 바로 열려요.</li></ol></div>
+    <p class="err" id="pe2" role="alert" hidden></p>
+    <button type="button" class="line" id="toNum">방 번호로 들어가기</button></div>
+  <div id="hold" hidden><h2>휴대폰에서 수락을 눌러 주세요</h2><p>팀방을 만든 사람의 휴대폰에 <b id="hn"></b>이 들어오려 한다고 떠요. 아래 숫자가 휴대폰에 뜬 숫자와 같으면 수락해 주세요.</p><p class="sign" id="hs"></p><button type="button" class="line" id="hx">신청 취소</button></div>
 </section>
 
 <main id="room" hidden>
   <section aria-label="상황판">
-    <div id="sum"><div><span id="ln">4시간 넘음</span><b id="n0">0</b><small>대</small></div><div><span>찾는 중</span><b id="n1">0</b><small>대</small></div><div><span>입차확인</span><b id="n2">0</b><small>대</small></div><div><span>출차</span><b id="n3">0</b><small>대</small></div><div><span>못 찾음</span><b id="n4">0</b><small>대</small></div></div>
+    <button type="button" id="qb" hidden></button>
+    <div id="sum"><div><span id="ln">4시간 넘음</span><b id="n0">0</b><small>대</small></div><div class="odd"><span>확인 필요</span><b id="n5">0</b><small>대</small></div><div><span>찾는 중</span><b id="n1">0</b><small>대</small></div><div><span>입차확인</span><b id="n2">0</b><small>대</small></div><div><span>출차</span><b id="n3">0</b><small>대</small></div><div><span>못 찾음</span><b id="n4">0</b><small>대</small></div></div>
     <div class="board">
       <div class="bar"><h2 id="bt">오늘 찾는 차</h2><span class="dim" id="bs"></span><span class="sp"></span><input id="q" type="search" placeholder="숫자 하나만 쳐도 찾아요" aria-label="번호나 위치로 찾기"><button type="button" class="line" id="cp">결과 복사</button><button type="button" class="line edit" id="fresh">새 목록</button></div>
       <div class="g cols" aria-hidden="true"><span>차량번호</span><span>위치</span><span>입차시간</span><span>주차한 시간</span><span>현장 결과</span></div>
@@ -160,25 +172,35 @@ dialog>form,dialog>div{display:grid;gap:14px}dialog h2{font-size:23px}
   <div class="row edit"><label><span class="dim">위치</span><select id="cz"></select></label><label><span class="dim">입차시간</span><input id="ci" maxlength="8" placeholder="07:30"></label><label id="cob"><span class="dim">출차시간</span><input id="co" maxlength="8" placeholder="11:20"></label></div>
   <label class="edit"><span class="dim">지시 내용</span><input id="cm" maxlength="40"></label>
   <label class="row edit" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="cf" style="flex:none"><span>허용차량 (주차 시간을 세지 않아요)</span></label>
-  <div class="row edit" id="tg"><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="te" style="flex:none"><span>전기차</span></label><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="tw" style="flex:none"><span>장애인차량</span></label></div>
+  <div class="row edit" id="tg"><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="te" style="flex:none"><span>전기차</span></label><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="tw" style="flex:none"><span>장애인차량</span></label><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="tt" style="flex:none"><span>작업차</span></label><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="tp" style="flex:none"><span>소품차</span></label><label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="tb" style="flex:none"><span>큰 차</span></label></div>
   <p class="err" id="ce" role="alert" hidden></p>
   <div class="row"><button type="button" class="line edit" id="cd" style="color:var(--redink)">목록에서 빼기</button><button type="button" class="line edit" id="cr">찾는 중으로</button><button type="button" class="main" id="cx">닫기</button></div>
 </div></dialog>
+
+<dialog id="odd"><div>
+  <div class="row" style="align-items:center"><span><span class="no" id="ono"></span></span><span class="dim" id="oinfo"></span></div>
+  <label class="edit"><span class="dim">누가 부탁했나요, 어느 가게인가요 (안 적어도 돼요)</span><input id="ow" maxlength="30"></label>
+  <div class="row big edit"><button type="button" data-h="구두" style="background:var(--sign)">구두 요청</button><button type="button" data-h="상가" style="background:var(--sign)">상가 손님</button><button type="button" data-h="출차" style="background:#5d6977">출차</button></div>
+  <label class="edit"><span class="dim">실제 입차시간을 알면</span><input id="oi" maxlength="8" placeholder="07:30"></label>
+  <p class="err" id="oe" role="alert" hidden></p>
+  <div class="row"><button type="button" class="line edit" id="oa">휴대폰에 찾아 달라고 하기</button><button type="button" class="line edit" id="of">허용차량으로</button><button type="button" class="main" id="oc">닫기</button></div>
+</div></dialog>
+
+<dialog id="desk"><div><h2 id="qt"></h2><div id="ql"></div><button type="button" class="line" id="qx">나중에 답하기</button></div></dialog>
 
 <dialog id="warn"><div><h2 id="wt"></h2><div id="wl"></div><button type="button" class="main" id="wx">확인했어요</button></div></dialog>
 
 <dialog id="opt"><div>
   <h2>설정</h2>
-  <label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="ov" style="flex:none"><span>보기만 하기 (이 컴퓨터에서 지시·수정 버튼을 숨겨요)</span></label>
+  <label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="ov" style="flex:none"><span>상황판만 보기 (지시·수정 버튼을 숨겨서 실수로 눌러도 바뀌지 않아요)</span></label>
   <label class="row" style="align-items:center;flex-wrap:nowrap"><input type="checkbox" id="os" style="flex:none"><span>시간이 넘은 차가 생기면 소리 내기</span></label>
   <label><span class="dim">화면 색</span><select id="ot"><option value="">컴퓨터 설정대로</option><option value="light">밝게</option><option value="dark">어둡게</option></select></label>
   <p class="dim" id="om"></p>
-  <p><a href="/" style="color:inherit">QR로 보내는 조사요청서 열기</a></p>
   <div class="row"><button type="button" class="line" id="ol" style="color:var(--redink)">이 컴퓨터 팀방에서 빠지기</button><button type="button" class="main" id="ox">닫기</button></div>
 </div></dialog>
 <script>
 {
-const FIRST = ['1열', '2열', '3열', '4열', '상가열', '홈플러스열', 'KT열'], NONE = '위치 모름';
+const FIRST = ['1열', '2열', '3열', '4열', '상가열', '홈플러스열', 'KT열', '서문앞', '조형물옆', '셔틀버스자리'], NONE = '위치 모름';
 const HAN = '가나다라마거너더러머버서어저고노도로모보소오조구누두루무부수우주아바사자배하허호국합육해공';
 const REGION = '서울|부산|대구|인천|광주|대전|울산|세종|경기|강원|충북|충남|전북|전남|경북|경남|제주';
 const flat = s => String(s).normalize('NFKC').replace(/[\s\-‐-―−_.·]/g, '');
@@ -282,20 +304,20 @@ function again(my, code) { if (my !== turn) return; line?.close(); line = null; 
   setTimeout(() => { if (t === turn && room) listen(); }, [500, 2000, 5000, 10000, 20000][Math.min(fail, 5) - 1]); }
 /* 내보내진 것인지 물어보고, 확실할 때만 이 컴퓨터의 자료를 지움 */
 async function askOut() { const r = room; if (!r) return; try { const m = await get(`rooms/${r.rid}/members/${me.uid}`); if (m === null && room === r) out('팀방에서 나왔어요. 이 컴퓨터에 있던 자료는 지웠어요.'); } catch {} }
-function out(why) { turn++; line?.close(); line = null; room = wait = lock = null; base.clear(); cursor = 0; dirty.clear(); for (const k of ['room', 'wait', 'base', 'told']) store('office-' + k, null); for (const d of document.querySelectorAll('dialog[open]')) d.close(); show(); for (const e of ['je', 'pe1']) { $(e).textContent = why; $(e).hidden = !why; } out.why = why; }
+function out(why) { turn++; line?.close(); line = null; room = wait = lock = null; base.clear(); cursor = 0; dirty.clear(); qseen.clear(); qsig = ''; told.clear(); odds = []; for (const k of ['room', 'wait', 'base', 'base2', 'told']) store('office-' + k, null); for (const d of document.querySelectorAll('dialog[open]')) d.close(); show(); for (const e of ['pe1', 'pe2']) { $(e).textContent = why; $(e).hidden = !why; } out.why = why; }
 
 /* 받은 줄. 나중에 고친 것이 남음. 이 화면에 안 쓰는 줄(방문 명단 등)은 메모리에 두지 않음 */
 let queue = Promise.resolve(), dirty = new Map(), fresh = new Map();
-const old = k => { const d = k.split('|')[k[0] === 's' ? 2 : 1]; return !'zfe'.includes(k[0]) && d < stamp(now() - 5 * 864e5); };
+const old = (k, a) => { if ('zfe'.includes(k[0])) return false; if (k[0] === 'c') return !!a && !!a[2] && a[2] < stamp(now() - 2 * 864e5).slice(0, 10); if (k[0] === 'l' && a && a[2] !== '미등록') return true; const d = k.split('|')[k[0] === 's' ? 2 : 1]; return d < stamp(now() - 5 * 864e5); };
 async function take(o, my) {
   const path = (o.path || '').replace(/^\/|\/$/g, ''), d = o.data; if (path.includes('/')) return;
   const rows = !d ? [] : path ? [[path, d]] : Object.entries(d), L = lock, first = !base.size; let hit = false;
   for (let i = 0; i < rows.length; i += 200) { await Promise.all(rows.slice(i, i + 200).map(async ([s, v]) => { if (!v?.v) return; if (v.t > cursor) cursor = v.t; const t = await L.open(v.v, room.rid + s); if (!t || my !== turn) return;
-      let j; try { j = JSON.parse(t); } catch { return; } const [k, m, by, c] = j; if (typeof k !== 'string' || !'sapzfe'.includes(k[0]) || old(k)) return; const b = base.get(k); if (b && (b.m > m || (b.m === m && b.j === c))) return;
-      let a = null; if (c !== null) try { a = JSON.parse(c); if (!Array.isArray(a)) return; } catch { return; } base.set(k, { j: c, a, m, by: String(by).slice(0, 20) }); dirty.delete(k); if (!first && k[0] === 'a') fresh.set(k, Date.now()); hit = true; })); if (my !== turn) return; }
+      let j; try { j = JSON.parse(t); } catch { return; } const [k, m, by, c] = j; if (typeof k !== 'string' || !'sapzfeclkq'.includes(k[0]) || old(k)) return; const b = base.get(k); if (b && (b.m > m || (b.m === m && b.j === c))) return;
+      let a = null; if (c !== null) try { a = JSON.parse(c); if (!Array.isArray(a)) return; if (k[0] === 'c' || k[0] === 'l') { if (old(k, a)) { base.delete(k); return; } a = k[0] === 'c' ? [a[0], 0, a[2], '', '', a[5], a[6]] : a.slice(0, 3); } } catch { return; } base.set(k, { j: 'cl'.includes(k[0]) && a ? JSON.stringify(a) : c, a, m, by: String(by).slice(0, 20) }); dirty.delete(k); if (!first && k[0] === 'a') fresh.set(k, Date.now()); if (k[0] === 'q') askSoon(); hit = true; })); if (my !== turn) return; }
   if (!live) net(true); if (hit) { draw(); saveSoon(); } if (dirty.size) push();
 }
-let due = 0; const saveSoon = () => { if (!due) due = setTimeout(() => { due = 0; for (const k of base.keys()) if (old(k)) base.delete(k); if (room) store('office-base', { cursor, rid: room.rid, rows: [...base].map(([k, v]) => [k, v.j, v.m, v.by]), dirty: [...dirty.keys()] }); }, 4000); };
+let due = 0; const saveSoon = () => { if (!due) due = setTimeout(() => { due = 0; for (const [k, v] of base) if (old(k, v.a) || (!v.a && !dirty.has(k) && 'cl'.includes(k[0]))) base.delete(k); if (room) store('office-base2', { cursor, rid: room.rid, rows: [...base].map(([k, v]) => [k, v.j, v.m, v.by]), dirty: [...dirty.keys()] }); }, 4000); };
 /* 이 컴퓨터에서 고친 줄 → 화면에 먼저, 그리고 팀방으로 */
 function set(k, a) { const b = base.get(k), j = a === null ? null : JSON.stringify(a); if ((b ? b.j : null) === j) return; base.set(k, { j, a, m: Math.max(Math.round(now()), (b?.m || 0) + 1), by: room.name }); dirty.set(k, 1); saveSoon(); draw(); clearTimeout(set.t); set.t = setTimeout(push, 60); }
 let pushing = false;
@@ -304,26 +326,34 @@ async function push() { if (pushing || !dirty.size || !room) return; pushing = t
   catch (e) { pushing = false; if (e.code === 401) { until = 0; askOut(); } setTimeout(push, 8000); } }
 
 /* ---------- 들어오기 ---------- */
-const LINK = /(?:join[#/?]|office[#/?]|^)([A-Za-z0-9_-]{22})\.([A-Za-z0-9_-]{43})(?![A-Za-z0-9_-])/;
-$('join').onsubmit = async e => { e.preventDefault(); const m = $('jl').value.trim().match(LINK), n = $('jn').value.trim(), bad = t => { $('je').textContent = t; $('je').hidden = false; }; if (!n) return bad('이 컴퓨터 이름을 적어 주세요.'); if (!m) return bad('초대 링크가 잘렸어요. 카톡에서 링크 전체를 다시 복사해 주세요.');
-  $('je').hidden = true; const b = $('join').querySelector('button'); b.disabled = true;
-  try { const l = await lockOf(m[2]); await pass(); await patch(`rooms/${m[1]}/wait/${me.uid}`, { n: await l.shut(n, 'name'), at: NOW }); wait = { rid: m[1], key: m[2], name: n }; store('office-wait', wait); history.replaceState(null, '', '/office'); show(); }
-  catch (x) { bad(x.code ? '팀방이 없어졌거나 링크가 틀렸어요. 새 초대 링크를 받아 주세요.' : '인터넷 연결을 확인해 주세요.'); } b.disabled = false; };
+/* 방 번호로: 이 컴퓨터가 자물쇠를 내밀면, 수락한 휴대폰이 방 열쇠를 그 자물쇠로 잠가 보냄 */
+const EC = { name: 'ECDH', namedCurve: 'P-256' }, sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
+async function shared(priv, pub) { const C = crypto.subtle, x = new Uint8Array(await C.deriveBits({ name: 'ECDH', public: await C.importKey('raw', un64(pub), EC, false, []) }, priv, 256)), t = T8.encode('carcheck-pair'), o = new Uint8Array(32 + t.length); o.set(x); o.set(t, 32); return lockOf(b64(await sha(o))); }
+const signOf = async pub => { const h = await sha(T8.encode(pub)); return String((h[0] * 256 + h[1]) % 90 + 10); };
+$('np').onclick = e => { if (e.target.tagName === 'BUTTON') { $('nn').value = e.target.textContent; $('nb').focus(); } };
+$('nb').oninput = () => { const v = $('nb').value.replace(/\D/g, '').slice(0, 6); $('nb').value = v.length > 3 ? v.slice(0, 3) + ' ' + v.slice(3) : v; };
+$('num').onsubmit = async e => { e.preventDefault(); const n = $('nb').value.replace(/\D/g, ''), name = $('nn').value.trim(), bad = t => { $('pe1').textContent = t; $('pe1').hidden = !t; }; if (!name) return bad('이 컴퓨터 이름을 적어 주세요.'); if (n.length !== 6) return bad('방 번호는 숫자 6자리예요.');
+  bad(''); try { if (self.Notification?.permission === 'default') Notification.requestPermission(); } catch {} const b = $('num').querySelector('.main'); b.disabled = true;
+  try { await pass(); const rid = await get('nums/' + n); if (!rid) bad('그 번호의 방이 없어요. 휴대폰에 뜬 번호를 다시 봐 주세요.'); else { const C = crypto.subtle, k = await C.generateKey(EC, true, ['deriveBits']), pub = b64(new Uint8Array(await C.exportKey('raw', k.publicKey))); await drop('pair/' + me.uid).catch(() => {});
+      await patch(`rooms/${rid}/wait/${me.uid}`, { n: `P1.${pub}.${b64(T8.encode(name))}`, at: NOW }); wait = { rid, name, pub, priv: await C.exportKey('jwk', k.privateKey) }; store('office-wait', wait); show(); } }
+  catch (x) { bad(x.code === 401 ? '그 번호의 방이 없어졌어요. 새 번호를 받아 주세요.' : x.code ? '잠시 뒤 다시 해 주세요.' : '인터넷 연결을 확인해 주세요.'); } b.disabled = false; };
 $('hx').onclick = async () => { const w = wait; wait = null; store('office-wait', null); show(); try { await drop(`rooms/${w.rid}/wait/${me.uid}`); } catch {} };
-async function knock() { const w = wait; if (!w) return; try { const m = await get(`rooms/${w.rid}/members/${me.uid}`); if (wait !== w) return; if (m) { room = w; wait = null; store('office-room', room); store('office-wait', null); return show(); } if (await get(`rooms/${w.rid}/wait/${me.uid}`) === null && wait === w) { out('팀방에서 받아 주지 않았어요. 만든 사람에게 물어봐 주세요.'); return; } } catch {} setTimeout(knock, 4000); }
+async function knock() { const w = wait; if (!w) return; try { const t = await get('pair/' + me.uid); if (wait !== w) return;
+    if (typeof t === 'string') { const p = t.split('.'), L = await shared(await crypto.subtle.importKey('jwk', w.priv, EC, false, ['deriveBits']), p[1]), o = JSON.parse(await L.open(p[2], 'pair' + me.uid) || 'null'); if (o && o[0] === w.rid && wait === w) { room = { rid: w.rid, key: o[1], name: w.name }; wait = null; store('office-room', room); store('office-wait', null); drop('pair/' + me.uid).catch(() => {}); return show(); } }
+    else if (await get(`rooms/${w.rid}/wait/${me.uid}`) === null && await get(`rooms/${w.rid}/members/${me.uid}`) === null && wait === w) return out('팀방에서 받아 주지 않았어요. 만든 사람에게 물어봐 주세요.'); } catch {} if (wait === w) setTimeout(knock, 2500); }
 
 /* 휴대폰으로 QR을 비춰 들어오기: QR에는 이 컴퓨터의 자리와 한 번짜리 열쇠만 있음 */
 let link = false, pairing = null;
 const lib = () => self.qrcode ? Promise.resolve() : new Promise((ok, no) => { const s = document.createElement('script'); s.src = '/qr.js'; s.onload = ok; s.onerror = no; document.head.append(s); });
 function unpair() { pairing?.close(); pairing = null; clearTimeout(pair.t); }
-async function pair() { unpair(); if (room || wait || link) return; const bad = t => { $('pe1').textContent = t; $('pe1').hidden = !t; };
-  try { await pass(); await lib(); if (room || wait || link) return; const sec = b64(crypto.getRandomValues(new Uint8Array(32))), L = await lockOf(sec), q = qrcode(0, 'M'); q.addData(`CARPC1:${me.uid}.${sec}`); q.make();
+async function pair() { unpair(); if (room || wait || !link) return; const bad = t => { $('pe2').textContent = t; $('pe2').hidden = !t; };
+  try { await pass(); await lib(); if (room || wait || !link) return; const sec = b64(crypto.getRandomValues(new Uint8Array(32))), L = await lockOf(sec), q = qrcode(0, 'M'); q.addData(`CARPC1:${me.uid}.${sec}`); q.make();
     const c = $('pq'), g = c.getContext('2d'), n = q.getModuleCount(), px = Math.floor(300 / (n + 6)), o = Math.floor((300 - n * px) / 2); g.fillStyle = '#fff'; g.fillRect(0, 0, 300, 300); g.fillStyle = '#000'; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) g.fillRect(o + x * px, o + y * px, px, px);
     try { await drop('pair/' + me.uid); } catch {} bad(out.why || '');
     const s = pairing = new EventSource(await at('pair/' + me.uid)); s.addEventListener('put', async e => { const d = JSON.parse(e.data).data; if (typeof d !== 'string' || s !== pairing) return; const t = await L.open(d, 'pair' + me.uid); if (!t) return drop('pair/' + me.uid).catch(() => {}); const [rid, key, name] = JSON.parse(t); unpair(); room = { rid, key, name }; store('office-room', room); drop('pair/' + me.uid).catch(() => {}); show(); });
     const re = () => { if (s === pairing) { unpair(); until = 0; pair.t = setTimeout(pair, 5000); } }; s.onerror = re; s.addEventListener('auth_revoked', re); s.addEventListener('cancel', re); }
   catch { bad('인터넷 연결을 확인하고 있어요. 잠시 뒤 QR이 나와요.'); pair.t = setTimeout(pair, 5000); } }
-$('byLink').onclick = () => { link = true; show(); $('jn').focus(); }; $('byQr').onclick = () => { link = false; show(); };
+$('toQr').onclick = () => { link = true; show(); }; $('toNum').onclick = () => { link = false; show(); };
 
 /* ---------- 상황판 ---------- */
 const recs = c => { const o = []; for (const [k, v] of base) if (k[0] === c && v.a) o.push([k, v]); return o; };
@@ -334,49 +364,85 @@ function current() { const m = new Map(); for (const [k] of recs('s')) if (k[2] 
 let limit = 240, free = [], cur = null, today = '';
 /* 번호판 색: 영업용은 가운데 글자로, 전기차와 장애인차량은 팀방에서 같이 쓰는 표시로 */
 const tagKey = p => { const m = flat(p).match(/(\d{2,3}[가-힣]\d{4})$/); return m ? m[1] : ''; }, tags = p => base.get('e|' + tagKey(p))?.a?.[0] || '', hire = p => /[아바사자배]\d{4}$/.test(p);
-const dress = (e, p) => { const t = tags(p); e.classList.toggle('hire', hire(p)); e.classList.toggle('ev', !hire(p) && t.includes('e')); e.classList.toggle('dis', t.includes('w')); }, words = p => [hire(p) ? '영업용' : tags(p).includes('e') ? '전기차' : '', tags(p).includes('w') ? '장애인차량' : ''].filter(Boolean).join(' · ');
-function tag(p, c, on) { const k = tagKey(p); if (!k) return; const o = tags(p), n = [...'ew'].filter(x => x === c ? on : o.includes(x)).join(''); if (n !== o) set('e|' + k, n ? [n] : null); }
+const KIND = [['t', '작업차'], ['p', '소품차'], ['b', '큰 차']];
+const dress = (e, p) => { const t = tags(p); e.classList.toggle('hire', hire(p)); e.classList.toggle('ev', !hire(p) && t.includes('e')); e.classList.toggle('dis', t.includes('w')); }, words = p => [hire(p) ? '영업용' : tags(p).includes('e') ? '전기차' : '', tags(p).includes('w') ? '장애인차량' : '', ...KIND.filter(([c]) => tags(p).includes(c)).map(([, n]) => n)].filter(Boolean).join(' · ');
+function tag(p, c, on) { const k = tagKey(p); if (!k) return; const o = tags(p), n = [...'ewtpb'].filter(x => x === c ? on : o.includes(x)).join(''); if (n !== o) set('e|' + k, n ? [n] : null); }
 const same = (a, b) => a.slice(-4) === b.slice(-4) && (a.length === 4 || b.length === 4 || a === b || a.replace(/^\D+/, '') === b.replace(/^\D+/, '')), isFree = p => free.some(f => same(f, p));
 const age = (a, t) => a[6] ? (t - new Date(a[6])) / 1000 : -1, parked = a => a[2] !== '출차' && a[2] !== '못찾음', over = (a, t) => parked(a) && age(a, t) >= limit * 60 && !isFree(a[0]), place = a => a[4] && a[1] && a[4] !== a[1] ? `${a[1]} → ${a[4]}` : a[4] || a[1] || '위치 모름';
 const stay = a => (a[2] === '입차' || a[2] === '출차') && a[3] && a[6] ? (new Date(a[3]) - new Date(a[6])) / 1000 : -1;
 /* 맞은 숫자를 노랗게. 띄어쓰기는 건너뜀 */
 function paintNo(e, t, q) { if (!q) { e.textContent = t; return; } const at = [...t].map((c, i) => [c, i]).filter(([c]) => c !== ' '), i = at.map(([c]) => c).join('').lastIndexOf(q); if (i < 0) { e.textContent = t; return; } const a = at[i][1], b = at[i + q.length - 1][1] + 1; e.replaceChildren(t.slice(0, a), el('mark', '', t.slice(a, b)), t.slice(b)); }
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-const rowsOf = new Map(), SEC = [['late', ''], ['find', '찾는 중'], ['in', '입차확인'], ['out', '출차'], ['lost', '못 찾음']], ul = {}, sh = {};
+const rowsOf = new Map(), SEC = [['late', ''], ['odd', '확인 필요'], ['find', '찾는 중'], ['known', '구두 요청 · 상가 손님'], ['in', '입차확인'], ['out', '출차'], ['lost', '못 찾음']], ul = {}, sh = {};
 for (const [k, t] of SEC) { sh[k] = el('h2', 'sec' + (k === 'late' ? ' r' : ''), t); ul[k] = el('ul', 'list'); $('secs').append(sh[k], ul[k]); }
+const NAME = { 구두: '구두 요청', 상가: '상가 손님' };
+/* 방문 명단에도 조사 요청에도 없는데 주차장에서 본 차. 휴대폰 앱과 같은 규칙 */
+function strangers() { const d = days(), seen = new Map(), ks = new Map(); for (const [k, v] of recs('k')) if (d.includes(k.split('|')[1]) && !(ks.get(v.a[0])?.[4] > v.a[4])) ks.set(v.a[0], v.a);
+  const add = (p, z, f, l, by) => { if (!d.includes(f.slice(0, 10))) return; const k = ks.get(p); if (k?.[1] === '출차') { if (l <= k[4]) return; if (f <= k[4]) f = l; } const o = seen.get(p); seen.set(p, o ? { ...o, z: l >= o.l ? z || o.z : o.z || z, f: f < o.f ? f : o.f, l: l > o.l ? l : o.l } : { p, z, f, l, by, k: k && k[1] !== '출차' ? k : null }); };
+  for (const [, v] of recs('p')) add(v.a[2], v.a[1], v.a[0], v.a[4] || v.a[0], v.by); for (const [, v] of recs('l')) if (v.a[2] === '미등록') add(flat(v.a[1]), '', v.a[0], v.a[0], v.by); if (!seen.size) return [];
+  const known = new Map(), know = p => { p = flat(p); const b = p.slice(-4); (known.get(b) || known.set(b, []).get(b)).push(p); }; for (const [, v] of recs('c')) if (v.a[0] && (!v.a[2] || d.includes(v.a[2]))) know(v.a[0]);
+  const last = new Map(); for (const [k, v] of recs('a')) { const s = k.split('|')[1]; const x = v.a[3] > s ? v.a[3] : s; if (!(last.get(s) >= x)) last.set(s, x); } for (const [k, v] of recs('a')) if (d.includes(last.get(k.split('|')[1]).slice(0, 10)) || !v.a[2]) know(v.a[0]); free.forEach(know);
+  return [...seen.values()].filter(x => !known.get(x.p.slice(-4))?.some(q => same(q, x.p))); }
+/* 확인 필요한 차를 표의 한 줄 꼴로 */
+const oddRow = x => { const from = x.k?.[3] || x.f; return ['?' + x.p, { a: [x.p, x.z, '', '', '', [x.k?.[2], x.l !== x.f ? `${x.l.slice(11, 16)}에도 있었음` : ''].filter(Boolean).join(' · '), from], by: x.by, j: JSON.stringify(x), m: 0, x }]; };
+let odds = [];
 const kind = (a, t) => over(a, t) ? 'late' : !a[2] ? 'find' : a[2] === '입차' ? 'in' : a[2] === '출차' ? 'out' : 'lost';
 function make(k) { const li = el('li', 'g'); li.tabIndex = 0; const no = el('span'), pl = el('span', 'pl'), en = el('span', 'en'), e = el('span', 'el'), st = el('span', 'st'); no.append(el('span', 'no')); li.append(no, pl, en, e, st); li.onclick = () => card(k); li.onkeydown = x => { if (x.key === 'Enter') card(k); }; return { li, no: no.firstChild, pl, en, el: e, st, sig: '' }; }
 function draw() { if (document.hidden || !room) { draw.owed = true; if (room) lateCheck(); return; } if (!draw.on) { draw.on = true; requestAnimationFrame(paint); } }
 function paint() { draw.on = draw.owed = false; if (!room) return; const t = now(), z = base.get('z')?.a, f = base.get('f')?.a; today = day(new Date(t)); if (z?.length) S.zones = z.map(String); limit = f ? Math.min(1440, Math.max(30, +f[0] || 240)) : 240; free = f ? f.slice(1).map(String) : [];
-  cur = current(); const q = flat($('q').value), l = (cur?.list || []).filter(([, v]) => !q || flat(v.a[0] + place(v.a) + (v.a[5] || '') + words(v.a[0])).includes(q)), n = { late: 0, find: 0, in: 0, out: 0, lost: 0 }, keep = new Set(), g = { late: [], find: [], in: [], out: [], lost: [] };
-  for (const [k, v] of cur?.list || []) { const d = kind(v.a, t); n[d]++; }
-  for (const x of l) g[kind(x[1].a, t)].push(x);
-  for (const [s] of SEC) { const o = g[s].sort(([, x], [, y]) => s === 'late' || s === 'find' ? (x.a[6] || '9') < (y.a[6] || '9') ? -1 : (x.a[6] || '9') > (y.a[6] || '9') ? 1 : x.a[0] < y.a[0] ? -1 : 1 : x.a[3] > y.a[3] ? -1 : 1);
+  cur = current(); const q = flat($('q').value), l = (cur?.list || []).concat(odds = strangers().map(oddRow)).filter(([, v]) => !q || flat((v.x?.k ? NAME[v.x.k[1]] || '' : '') + v.a[0] + place(v.a) + (v.a[5] || '') + words(v.a[0])).includes(q)), n = { late: 0, odd: 0, known: 0, find: 0, in: 0, out: 0, lost: 0 }, keep = new Set(), g = { late: [], odd: [], known: [], find: [], in: [], out: [], lost: [] }, sk = v => v.x ? (v.x.k?.[1] ? 'known' : 'odd') : kind(v.a, t);
+  for (const [k, v] of cur?.list || []) { const d = kind(v.a, t); n[d]++; } for (const [, v] of odds) n[sk(v)]++;
+  for (const x of l) g[sk(x[1])].push(x);
+  for (const [s] of SEC) { const o = g[s].sort(([, x], [, y]) => s === 'late' || s === 'find' || s === 'odd' || s === 'known' ? (x.a[6] || '9') < (y.a[6] || '9') ? -1 : (x.a[6] || '9') > (y.a[6] || '9') ? 1 : x.a[0] < y.a[0] ? -1 : 1 : x.a[3] > y.a[3] ? -1 : 1);
     o.forEach(([k, v], i) => { keep.add(k); let r = rowsOf.get(k); if (!r) rowsOf.set(k, r = make(k)); fill(r, k, v, s, t, q); if (ul[s].children[i] !== r.li) ul[s].insertBefore(r.li, ul[s].children[i] || null); }); sh[s].hidden = ul[s].hidden = !o.length; }
   for (const [k, r] of rowsOf) if (!keep.has(k)) { r.li.remove(); rowsOf.delete(k); }
-  sh.late.textContent = `${hours(limit)} 넘은 차`; $('ln').textContent = `${hours(limit)} 넘음`; ['late', 'find', 'in', 'out', 'lost'].forEach((s, i) => { $('n' + i).textContent = n[s]; }); $('n0').parentNode.classList.toggle('hot', n.late > 0);
-  const all = cur?.list.length || 0, done = cur?.list.filter(([, v]) => v.a[2]).length || 0; $('bs').textContent = all ? `${all}대 중 ${done}대 확인` : ''; $('none').hidden = l.length > 0; if (all && !l.length) $('none').textContent = '찾는 번호가 목록에 없어요.'; else if (!all) $('none').innerHTML = opt.view ? '아직 찾는 차가 없어요.' : '아직 찾는 차가 없어요.<br>번호를 넣고 지시하면 팀원 휴대폰에 바로 떠요.';
-  zoneBtns(); morning(); tick(true); lateCheck(); }
+  sh.late.textContent = `${hours(limit)} 넘은 차`; $('ln').textContent = `${hours(limit)} 넘음`; ['late', 'find', 'in', 'out', 'lost'].forEach((s, i) => { $('n' + i).textContent = n[s]; }); $('n5').textContent = n.odd; $('n5').parentNode.classList.toggle('on', n.odd > 0); sh.odd.replaceChildren('확인 필요', el('p', '', '방문 명단에도 조사 요청에도 없던 차예요. 처음 본 시각부터 세요. 눌러서 어떻게 온 차인지 적어 주세요.')); $('n0').parentNode.classList.toggle('hot', n.late > 0);
+  const all = cur?.list.length || 0, done = cur?.list.filter(([, v]) => v.a[2]).length || 0; $('bs').textContent = all ? `${all}대 중 ${done}대 확인` : ''; $('none').hidden = l.length > 0; if ((all || odds.length) && !l.length) $('none').textContent = '찾는 번호가 목록에 없어요.'; else if (!all) $('none').innerHTML = opt.view ? '아직 찾는 차가 없어요.' : '아직 찾는 차가 없어요.<br>번호를 넣고 지시하면 팀원 휴대폰에 바로 떠요.';
+  zoneBtns(); morning(); tick(true); lateCheck(); asked(); }
 function fill(r, k, v, s, t, q) { const a = v.a, nw = Date.now() - (fresh.get(k) || 0) < 6e4, sig = v.j + v.by + s + nw + isFree(a[0]) + words(a[0]) + '/' + q; r.a = a; r.s = s; if (r.sig === sig) return; r.sig = sig; r.last = '';
-  r.li.className = 'g' + (s === 'late' ? ' late' : nw ? ' new' : ''); paintNo(r.no, label(a[0]), q); dress(r.no, a[0]); r.pl.replaceChildren(place(a)); if (a[5]) r.pl.append(el('small', '', a[5])); r.en.textContent = a[6] ? a[6].slice(11, 16) : '–';
+  r.x = v.x; r.li.className = 'g' + (s === 'late' ? ' late' : s === 'odd' ? ' odd' : nw ? ' new' : ''); paintNo(r.no, label(a[0]), q); dress(r.no, a[0]); r.pl.replaceChildren(place(a)); if (a[5]) r.pl.append(el('small', '', a[5])); r.en.textContent = a[6] ? a[6].slice(11, 16) : '–'; if (v.x && !v.x.k?.[3]) r.en.append(el('small', '', '처음 봄'));
   const c = a[2] === '입차' ? 'in' : a[2] === '출차' ? 'out' : a[2] ? 'lost' : ''; r.st.className = 'st ' + c; r.st.replaceChildren(el('b', '', { in: '입차확인', out: '출차', lost: '못 찾음' }[c] || '찾는 중')); r.st.append(el('span', '', [a[2] ? a[3].slice(11, 19) : '', v.by ? v.by + (a[2] ? '' : ' 지시') : ''].filter(Boolean).join(' ')));
+  if (v.x) { r.st.className = 'st' + (s === 'odd' ? ' odd' : ''); r.st.replaceChildren(el('b', '', s === 'odd' ? '확인 필요' : NAME[v.x.k[1]] || v.x.k[1]), el('span', '', v.by || '')); }
   r.el.className = 'el'; }
 /* 1초마다: 글자가 바뀐 줄만 고침. 화면이 안 보이면 아예 돌지 않음 */
 function tick(once) { const t = now(), d = new Date(t); let move = false;
-  for (const r of rowsOf.values()) { const a = r.a; let x; if (isFree(a[0])) x = '허용차량'; else if (!a[6]) x = ''; else if (parked(a)) { const g = age(a, t); x = span(g); if (g >= limit * 60 && r.s !== 'late') move = true; r.el.classList.toggle('soon', g < limit * 60 && g > limit * 60 - 1800); } else { const y = stay(a); x = y >= 0 ? span(y) : ''; }
+  for (const r of rowsOf.values()) { const a = r.a; let x; if (isFree(a[0])) x = '허용차량'; else if (!a[6]) x = ''; else if (parked(a)) { const g = age(a, t); x = span(g); if (r.x) r.li.classList.toggle('over', r.s === 'odd' && g >= limit * 60); else if (g >= limit * 60 && r.s !== 'late') move = true; r.el.classList.toggle('soon', !r.x && g < limit * 60 && g > limit * 60 - 1800); } else { const y = stay(a); x = y >= 0 ? span(y) : ''; }
     if (r.last !== x) { r.el.textContent = r.last = x; } }
   const c = $('clock'); c.firstChild.textContent = `${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`; if (c.dataset.d !== day(d)) { c.dataset.d = day(d); c.lastChild.textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${'일월화수목금토'[d.getDay()]}요일`; if (room && today) move = true; }
   if (once) return; if (move) draw(); clearTimeout(tick.t); if (!document.hidden) tick.t = setTimeout(tick, 1000 - now() % 1000 + 5); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { if (draw.owed) draw(); tick(); } else clearTimeout(tick.t); });
 
 /* ---------- 시간이 넘은 차 알림 ---------- */
+/* 번호를 치는 중에는 창을 띄워 글자를 가로채지 않게 잠깐 미룸 */
+let keyed = 0; addEventListener('keydown', () => { keyed = Date.now(); }, true); const typing = () => Date.now() - keyed < 2500;
 let told = new Set(load('office-told', [])), warned = [];
 function lateCheck() { const t = now(), c = current(); if (!c) { document.title = '주차 상황실'; return; } const l = c.list.filter(([, v]) => over(v.a, t)); document.title = l.length ? `(${l.length}) 시간 넘은 차 · 주차 상황실` : '주차 상황실';
   const n = l.filter(([k, v]) => !told.has(k + v.a[6])); if (!n.length && !warned.length) return; if (n.length) { n.forEach(([k, v]) => told.add(k + v.a[6])); store('office-told', [...told].slice(-500)); warned.push(...n.map(([k]) => k)); if (opt.sound) beep(); }
   warned = warned.filter(k => l.some(([x]) => x === k)); if (!warned.length) { $('warn').close(); return; } $('wt').textContent = `${hours(limit)}이 지난 차가 ${warned.length}대 있어요`;
-  $('wl').replaceChildren(...warned.map(k => { const a = base.get(k).a, p = el('p'), s = el('span', 'pl', place(a)); s.append(el('small', '', `입차 ${a[6].slice(11, 16)} · ${span(age(a, t))} 지남`), el('small', '', a[2] ? `${a[3].slice(11, 19)}에 있는 것을 확인` : '아직 현장 확인 전')); const n = el('span', 'no', label(a[0])); dress(n, a[0]); p.append(n, s); return p; })); if (!$('warn').open && !document.querySelector('dialog[open]')) $('warn').showModal(); }
+  $('wl').replaceChildren(...warned.map(k => { const a = base.get(k).a, p = el('p'), s = el('span', 'pl', place(a)); s.append(el('small', '', `입차 ${a[6].slice(11, 16)} · ${span(age(a, t))} 지남`), el('small', '', a[2] ? `${a[3].slice(11, 19)}에 있는 것을 확인` : '아직 현장 확인 전')); const n = el('span', 'no', label(a[0])); dress(n, a[0]); p.append(n, s); return p; })); if (!$('warn').open && !document.querySelector('dialog[open]')) { if (typing()) { clearTimeout(lateCheck.t); lateCheck.t = setTimeout(lateCheck, 2500); } else $('warn').showModal(); } }
 $('warn').onclose = () => { warned = []; }; $('wx').onclick = () => $('warn').close();
 let ac; function beep() { try { ac ??= new AudioContext(); ac.resume(); [0, .25, .5].forEach(x => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; g.gain.value = .15; o.connect(g).connect(ac.destination); o.start(ac.currentTime + x); o.stop(ac.currentTime + x + .14); }); } catch {} }
+
+/* ---------- 현장에서 온 확인 요청 ---------- */
+const QUICK = [['방문 차량이에요', ''], ['구두 요청 있었어요', '구두'], ['상가 손님이에요', '상가'], ['출차시켜 주세요', '']];
+let qseen = new Set(), qlater = 0, qsig = '';
+const waitingQ = () => { const d = days(); return recs('q').filter(([k, v]) => !v.a[4] && d.includes(k.split('|')[1].slice(0, 10))).sort(([a], [b]) => a < b ? -1 : 1); };
+const askSoon = () => { clearTimeout(askSoon.t); askSoon.t = setTimeout(asked, 250); };
+/* 이 차에 대해 이미 아는 것 */
+function knows(p) { const c = recs('c').find(([, v]) => v.a[0] && (!v.a[2] || days().includes(v.a[2])) && same(flat(v.a[0]), p)); if (c) return '방문 명단에 있어요 · ' + [c[1].a[5], c[1].a[6]].filter(Boolean).join(' · '); const a = (current()?.list || []).find(([, v]) => same(v.a[0], p)); if (a) return '조사 요청에 있어요'; if (isFree(p)) return '허용차량이에요'; const s = recs('p').map(([, v]) => v.a).filter(x => x[2] === p && days().includes(x[0].slice(0, 10))).sort((x, y) => x[0] < y[0] ? -1 : 1)[0]; return '방문 명단에 없어요' + (s ? ` · ${s[0].slice(11, 16)}부터 보였어요` : ''); }
+function reply(ks, text, how) { text = text.trim(); if (!text) return; const t = stamp(), d = days(), dd = d.reduce((a, b) => a > b ? a : b); for (const k of ks) { const v = base.get(k); if (!v?.a || v.a[4]) continue; const a = [...v.a]; a[4] = text.slice(0, 60); a[5] = room.name; a[6] = t; if (how) set(`k|${dd}|${a[0]}`, [a[0], how, '', '', t]); set(k, a); } asked(); }
+function answers(ks) { const w = el('div', 'do'); for (const [t, h] of QUICK) { const b = el('button', '', t); b.type = 'button'; b.onclick = () => reply(ks, t, h); w.append(b); } const f = el('form'), i = el('input'), b = el('button', '', '보내기'); i.maxLength = 60; i.placeholder = '직접 답하기'; i.setAttribute('aria-label', '직접 답하기'); f.append(i, b); f.onsubmit = e => { e.preventDefault(); reply(ks, i.value); }; w.append(f); return w; }
+function asked() { if (!room) return; const l = waitingQ(), n = l.length, d = $('desk'); $('qb').hidden = !n; if (!n) { if (d.open) d.close(); qsig = ''; return; }
+  const who = [...new Set(l.map(([, v]) => v.a[3] || v.by))], name = who.length > 1 ? `${who[0]}님 외 ${who.length - 1}명` : `${who[0]}님`; $('qb').textContent = `확인 요청 ${n}대 · ${name}이 답을 기다려요 · 눌러서 답하기`;
+  const neu = l.filter(([k]) => !qseen.has(k)); if (neu.length) { neu.forEach(([k]) => qseen.add(k)); qlater = Date.now(); beep(); if (document.hidden && self.Notification?.permission === 'granted') { const x = new Notification(`${name}이 확인 요청을 보냈어요`, { body: l.slice(0, 4).map(([, v]) => `${label(v.a[0])} ${v.a[1]}`).join('\n'), icon: '/icon-192.png', tag: 'desk' }); x.onclick = () => { self.focus(); x.close(); }; } }
+  const sig = l.map(([k, v]) => k + v.j).join(); if (sig !== qsig) { qsig = sig; $('qt').textContent = `${name}이 확인 요청을 보냈어요 (${n}대)`; const ks = l.map(([k]) => k);
+    const rows = l.map(([k, v]) => { const r = el('div', 'qr'), t = el('div', 'top'), no = el('span', 'no', label(v.a[0])), pl = el('span', 'pl', [v.a[1] || '위치 모름', k.slice(13, 18), (v.a[3] || v.by) + '님'].join(' · ')); dress(no, v.a[0]); if (v.a[2]) pl.append(el('small', '', '메모: ' + v.a[2])); pl.append(el('small', '', knows(v.a[0]))); t.append(no, pl); r.append(t); if (!opt.view) r.append(answers([k])); return r; });
+    if (n > 1 && !opt.view) { const r = el('div', 'qr all'); r.append(el('b', '', `${n}대에 한꺼번에 답하기`), answers(ks)); rows.unshift(r); } $('ql').replaceChildren(...rows); }
+  if (neu.length && !d.open) { if (typing()) setTimeout(() => { if (waitingQ().length && !document.querySelector('dialog[open]')) d.showModal(); else asked.owed = true; }, 2500); else if (document.querySelector('dialog[open]')) asked.owed = true; else d.showModal(); } }
+$('qb').onclick = () => { if (!$('desk').open) $('desk').showModal(); }; $('qx').onclick = () => $('desk').close();
+for (const x of document.querySelectorAll('dialog')) x.addEventListener('close', () => { if (asked.owed && x.id !== 'desk') { asked.owed = false; setTimeout(() => { if (waitingQ().length && !document.querySelector('dialog[open]')) $('desk').showModal(); }, 50); } });
+/* 답이 없으면 1분마다 한 번 더 소리 */
+setInterval(() => { if (room && waitingQ().length && Date.now() - qlater > 58000) { qlater = Date.now(); beep(); } }, 15000);
 
 /* ---------- 지시 ---------- */
 function zoneBtns() { const sig = S.zones.join('|') + '/' + S.zone; if (zoneBtns.s === sig) return; zoneBtns.s = sig; $('zs').replaceChildren(...[...S.zones, NONE].map(z => { const b = el('button', '', z); b.type = 'button'; b.setAttribute('aria-pressed', z === S.zone); b.onclick = () => { S.zone = S.zone === z ? '' : z; zoneBtns(); $('pno').focus(); }; return b; })); }
@@ -400,19 +466,28 @@ function morning() { const d = days(), m = new Map(); for (const [, v] of recs('
 $('mall').onclick = () => { if (pick.size === spots.length) pick.clear(); else spots.forEach(a => pick.add(a[2])); morning(); };
 $('mgo').onclick = () => { sent(order(spots.filter(a => pick.has(a[2])).map(a => ({ plate: a[2], zone: a[1], memo: a[3] || '' })))); pick.clear(); morning(); };
 
+/* 확인 필요한 차 한 대 */
+let ox = null;
+function oddCard(x) { ox = x; $('ono').textContent = label(x.p); dress($('ono'), x.p); $('oinfo').textContent = `${x.f.slice(11, 16)}에 ${x.z || '입구'}에서 처음 봄`; $('ow').value = x.k?.[2] || ''; $('oi').value = x.k?.[3]?.slice(11, 16) || ''; $('oe').hidden = true; if (!$('odd').open) $('odd').showModal(); }
+function oddPut(how) { const c = clock($('oi').value); if (c === null) { $('oe').textContent = '시간은 07:30이나 0730처럼 적어 주세요.'; $('oe').hidden = false; return false; } const was = ox.k?.[3] || '', d = days()[days().length - 1] > days()[0] ? days()[days().length - 1] : days()[0], a = [ox.p, how, $('ow').value.trim(), c === was.slice(11, 16) ? was : full(c)]; if (ox.k ? JSON.stringify(ox.k.slice(0, 4)) !== JSON.stringify(a) : a[1] || a[2] || a[3]) set(`k|${d}|${ox.p}`, [...a, stamp()]); return true; }
+$('odd').querySelectorAll('[data-h]').forEach(b => { b.onclick = () => { if (oddPut(b.dataset.h)) $('odd').close(); }; });
+$('oc').onclick = () => { if (opt.view || oddPut(ox.k?.[1] || '')) $('odd').close(); };
+$('oa').onclick = () => { sent(order([{ plate: ox.p, zone: ox.z, memo: $('ow').value.trim(), inAt: ox.k?.[3] || '' }])); $('odd').close(); };
+$('of').onclick = () => { set('f', [limit, ...free, ox.p]); $('odd').close(); };
+
 /* 차 한 대 */
 let key = '';
-function card(k) { const v = base.get(k); if (!v?.a) return; key = k; const a = v.a; $('cno').textContent = label(a[0]); $('cinfo').textContent = [place(a), a[2] && a[3] ? `${a[3].slice(11, 19)} ${v.by}` : `${v.by} 지시`].join(' · '); $('ce').hidden = true;
-  $('cz').replaceChildren(...[...new Set([a[1] || NONE, ...S.zones, NONE])].map(z => new Option(z, z))); $('ci').value = a[6]?.slice(11, 16) || ''; $('co').value = a[2] === '출차' ? a[3].slice(11, 16) : ''; $('cob').hidden = a[2] !== '출차'; $('cm').value = a[5] || ''; $('cf').checked = isFree(a[0]); dress($('cno'), a[0]); $('tg').hidden = opt.view || !tagKey(a[0]); $('te').checked = tags(a[0]).includes('e'); $('te').disabled = hire(a[0]); $('tw').checked = tags(a[0]).includes('w'); if (!$('car').open) $('car').showModal(); }
+function card(k) { if (k[0] === '?') { const v = odds.find(([q]) => q === k)?.[1]; return v && oddCard(v.x); } const v = base.get(k); if (!v?.a) return; key = k; const a = v.a; $('cno').textContent = label(a[0]); $('cinfo').textContent = [place(a), a[2] && a[3] ? `${a[3].slice(11, 19)} ${v.by}` : `${v.by} 지시`].join(' · '); $('ce').hidden = true;
+  $('cz').replaceChildren(...[...new Set([a[1] || NONE, ...S.zones, NONE])].map(z => new Option(z, z))); $('ci').value = a[6]?.slice(11, 16) || ''; $('co').value = a[2] === '출차' ? a[3].slice(11, 16) : ''; $('cob').hidden = a[2] !== '출차'; $('cm').value = a[5] || ''; $('cf').checked = isFree(a[0]); dress($('cno'), a[0]); $('tg').hidden = opt.view || !tagKey(a[0]); $('te').checked = tags(a[0]).includes('e'); $('te').disabled = hire(a[0]); $('tw').checked = tags(a[0]).includes('w'); for (const [c] of KIND) $('t' + c).checked = tags(a[0]).includes(c); if (!$('car').open) $('car').showModal(); }
 const edit = f => { const v = base.get(key); if (!v?.a) return; const a = [...v.a]; while (a.length < 7) a.push(''); f(a); set(key, a); };
 /* 적던 칸을 저장하고 닫음. 잘못 적었으면 알려 주고 그대로 둠 */
 function keepCard() { if (opt.view) return true; const v = base.get(key); if (!v?.a) return true; const a = v.a, i = clock($('ci').value), o = clock($('co').value); if (i === null || o === null || (a[2] === '출차' && !o)) { $('ce').textContent = '시간은 07:30이나 0730처럼 적어 주세요.'; $('ce').hidden = false; return false; }
-  edit(b => { b[1] = $('cz').value === NONE ? '' : $('cz').value; if (i !== (a[6]?.slice(11, 16) || '')) b[6] = full(i); if (a[2] === '출차' && o !== a[3].slice(11, 16)) b[3] = full(o); b[5] = $('cm').value.trim(); }); const p = a[0], was = isFree(p); if ($('cf').checked !== was) set('f', [limit, ...(was ? free.filter(f => !same(f, p)) : [...free, p])]); if (tagKey(p)) { tag(p, 'e', $('te').checked); tag(p, 'w', $('tw').checked); } return true; }
+  edit(b => { b[1] = $('cz').value === NONE ? '' : $('cz').value; if (i !== (a[6]?.slice(11, 16) || '')) b[6] = full(i); if (a[2] === '출차' && o !== a[3].slice(11, 16)) b[3] = full(o); b[5] = $('cm').value.trim(); }); const p = a[0], was = isFree(p); if ($('cf').checked !== was) set('f', [limit, ...(was ? free.filter(f => !same(f, p)) : [...free, p])]); if (tagKey(p)) { tag(p, 'e', $('te').checked); tag(p, 'w', $('tw').checked); for (const [c] of KIND) tag(p, c, $('t' + c).checked); } return true; }
 $('cx').onclick = () => { if (keepCard()) $('car').close(); };
 $('car').querySelectorAll('[data-r]').forEach(b => { b.onclick = () => { if (!keepCard()) return; edit(a => { if (b.dataset.r === '입차' && !parked(a) && a[3] && now() - new Date(a[3]) > 6e5) { a[5] = `다시 들어옴 (${a[6] ? a[6].slice(11, 16) + '~' : ''}${a[3].slice(11, 16)} ${a[2] === '출차' ? '출차' : '못 찾음'})`; a[6] = ''; } a[2] = b.dataset.r; a[3] = stamp(); a[4] = b.dataset.r === '입차' ? a[1] : ''; }); if (b.dataset.r === '출차') card(key); else $('car').close(); }; });
 $('cr').onclick = () => { if (!keepCard()) return; edit(a => { a[2] = a[3] = a[4] = ''; }); $('car').close(); }; $('cd').onclick = () => { set(key, null); $('car').close(); };
-$('cp').onclick = async () => { const t = now(), l = cur?.list || [], d = new Date(t), g = { late: [], in: [], out: [], lost: [], find: [] }, N = { late: `${hours(limit)} 넘은 차`, in: '입차확인', out: '출차', lost: '못 찾음', find: '찾는 중' }; for (const [, v] of l) g[kind(v.a, t)].push(v.a);
-  const s = `[주차 확인 결과] ${d.getMonth() + 1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} · 전체 ${l.length}대\n` + Object.keys(g).filter(k => g[k].length).map(k => `\n■ ${N[k]} ${g[k].length}대\n` + g[k].map(a => [label(a[0]), place(a), a[6] ? '입차 ' + a[6].slice(11, 16) : '', a[2] && a[3] ? (a[2] === '출차' ? '출차 ' : '확인 ') + a[3].slice(11, 16) : '', words(a[0]), isFree(a[0]) ? '허용차량' : a[2] === '출차' ? (stay(a) >= 0 ? span(stay(a)) + ' 주차함' : '') : parked(a) && a[6] ? span(age(a, t)) + ' 지남' : '', a[5]].filter(Boolean).join(' · ')).join('\n') + '\n').join('');
+$('cp').onclick = async () => { const t = now(), l = cur?.list || [], d = new Date(t), g = { late: [], in: [], out: [], lost: [], find: [] }, N = { late: `${hours(limit)} 넘은 차`, in: '입차확인', out: '출차', lost: '못 찾음', find: '찾는 중' }; for (const [, v] of l) g[kind(v.a, t)].push(v.a); N.odd = '확인 필요 (명단·요청에 없는 차)'; N.known = '구두 요청 · 상가 손님'; g.odd = []; g.known = []; for (const [, v] of odds) (v.x.k?.[1] ? g.known : g.odd).push([...v.a.slice(0, 5), [NAME[v.x.k?.[1]], v.a[5]].filter(Boolean).join(' · '), v.a[6]]);
+  const s = `[주차 확인 결과] ${d.getMonth() + 1}월 ${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())} · 전체 ${l.length}대\n` + Object.keys(g).filter(k => g[k].length).map(k => `\n■ ${N[k]} ${g[k].length}대\n` + g[k].map(a => [label(a[0]), place(a), a[6] ? (k === 'odd' ? '처음 봄 ' : '입차 ') + a[6].slice(11, 16) : '', a[2] && a[3] ? (a[2] === '출차' ? '출차 ' : '확인 ') + a[3].slice(11, 16) : '', words(a[0]), isFree(a[0]) ? '허용차량' : a[2] === '출차' ? (stay(a) >= 0 ? span(stay(a)) + ' 주차함' : '') : parked(a) && a[6] ? span(age(a, t)) + ' 지남' : '', a[5]].filter(Boolean).join(' · ')).join('\n') + '\n').join('');
   let ok = true; try { await navigator.clipboard.writeText(s); } catch { ok = false; } $('cp').textContent = ok ? '복사했어요' : '복사가 막혀 있어요'; setTimeout(() => $('cp').textContent = '결과 복사', 2500); };
 $('q').oninput = draw; $('sq').oninput = morning;
 
@@ -424,9 +499,9 @@ $('ox').onclick = () => $('opt').close();
 $('ol').onclick = async () => { if ($('ol').dataset.a !== '1') { $('ol').dataset.a = '1'; $('ol').textContent = '한 번 더 누르면 빠져요'; setTimeout(() => { $('ol').dataset.a = ''; $('ol').textContent = '이 컴퓨터 팀방에서 빠지기'; }, 3000); return; } try { await drop(`rooms/${room.rid}/members/${me.uid}`); out(''); } catch { $('ol').textContent = '인터넷 연결을 확인해 주세요'; } };
 let ask = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; $('inst').hidden = false; }); $('inst').onclick = () => { ask?.prompt(); $('inst').hidden = true; };
 
-async function show() { $('gate').hidden = !!room; $('room').hidden = $('set').hidden = $('net').hidden = !room; $('join').hidden = !!wait || !link; $('pair').hidden = !!wait || link; pair(); $('hold').hidden = !wait; look();
-  if (wait) { $('hn').textContent = wait.name; knock(); } if (!room) return; lock = await lockOf(room.key); const b = load('office-base', null); if (b?.rid === room.rid) { cursor = b.cursor; for (const [k, j, m, by] of b.rows) try { base.set(k, { j, a: j && JSON.parse(j), m, by }); } catch {} for (const k of b.dirty || []) if (base.has(k)) dirty.set(k, 1); } draw(); listen(); }
-{ const m = location.hash.match(/^#([\w-]{22}\.[\w-]{43})$/); if (m && !room) link = true, $('jl').value = `${location.origin}/join#${m[1]}`; }
+async function show() { $('gate').hidden = !!room; $('room').hidden = $('set').hidden = $('net').hidden = !room; $('num').hidden = !!wait || link; $('pair').hidden = !!wait || !link; pair(); $('hold').hidden = !wait; look();
+  if (wait) { $('hn').textContent = wait.name; signOf(wait.pub || '').then(t => $('hs').textContent = t); knock(); } if (!room) return; lock = await lockOf(room.key); const b = load('office-base2', null); if (b?.rid === room.rid) { cursor = b.cursor; for (const [k, j, m, by] of b.rows) try { base.set(k, { j, a: j && JSON.parse(j), m, by }); } catch {} for (const k of b.dirty || []) if (base.has(k)) dirty.set(k, 1); } draw(); listen(); }
+if (wait && !wait.priv) { wait = null; store('office-wait', null); }
 /* 30초마다 가볍게: 끊긴 연결 살피기, 안 보일 때의 시간 알림, 새 버전 */
 let etag = '', beat = 0;
 setInterval(async () => { if (room && live && Date.now() - heard > 9e4) again(turn, 0); if (room) lateCheck(); for (const [k, t] of fresh) if (Date.now() - t > 6e4) { fresh.delete(k); draw(); } if (++beat % 120 === 1) try { const r = await fetch('/office', { method: 'HEAD', cache: 'no-cache' }), e = r.ok ? r.headers.get('etag') : ''; if (e && etag && e !== etag && !dirty.size && !$('pno').value && !document.querySelector('dialog[open]')) location.reload(); if (e) etag = e; } catch {} }, 30000);
