@@ -34,7 +34,7 @@
         "items": {
           ".indexOn": ["t"],
           "$k": {
-            ".write": "auth != null && newData.exists() && root.child('rooms').child($rid).child('members').child(auth.uid).exists()",
+            ".write": "auth != null && ((newData.exists() && root.child('rooms').child($rid).child('members').child(auth.uid).exists()) || (!newData.exists() && root.child('rooms').child($rid).child('owner').val() === auth.uid && data.child('t').val() < now - 86400000))",
             ".validate": "$k.length < 40 && newData.hasChildren(['v','t','u'])",
             "v": { ".validate": "newData.isString() && newData.val().length < 16000" },
             "t": { ".validate": "newData.val() === now" },
