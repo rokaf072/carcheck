@@ -45,7 +45,7 @@ header button{height:46px;padding:0 14px;background:#ffffff1c;color:#fff;font-si
 #gate h2{font-size:26px}#gate label{display:grid;gap:6px}
 #gate .chk{display:flex;gap:10px;align-items:center}
 .scan{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}#pq{background:#fff;border-radius:14px;width:300px;height:300px}.scan ol{margin:0;padding-left:24px;font-size:19px;display:grid;gap:14px}@media(max-width:700px){.scan{grid-template-columns:1fr;justify-items:center}}
-.picks{display:flex;gap:8px;flex-wrap:wrap}.picks button{height:46px;padding:0 16px;border:1.5px solid var(--line)}#nb{height:72px;font:38px RB,"Malgun Gothic",sans-serif;letter-spacing:6px;text-align:center}#num .main{height:58px;font-size:21px}.sign{font:64px/1 RB,"Malgun Gothic",sans-serif;text-align:center;padding:14px;background:var(--soft);border-radius:14px}
+#nb{height:72px;font:38px RB,"Malgun Gothic",sans-serif;letter-spacing:6px;text-align:center}#num .main{height:58px;font-size:21px}.sign{font:64px/1 RB,"Malgun Gothic",sans-serif;text-align:center;padding:14px;background:var(--soft);border-radius:14px}
 .err{color:var(--redink)}
 
 /* 상황판 */
@@ -121,15 +121,14 @@ dialog>form,dialog>div{display:grid;gap:14px}dialog h2{font-size:23px}
   <form id="num" autocomplete="off">
     <h2>주차 상황실 들어가기</h2>
     <label>이 컴퓨터 이름<input id="nn" maxlength="12" placeholder="예) 주차사무실" required></label>
-    <div class="picks" id="np"><button type="button">주차사무실</button><button type="button">실장님</button><button type="button">대장님</button></div>
     <label>방 번호 6자리<input id="nb" inputmode="numeric" maxlength="8" placeholder="000 000" required></label>
     <p class="err" id="pe1" role="alert" hidden></p>
     <button class="main">들어가기</button>
     <p class="dim">방 번호는 팀방을 만든 사람의 휴대폰 '차량확인' 앱에서 위쪽 '팀방'을 누르면 보여요. 처음 한 번만 넣으면 돼요.</p>
-    <button type="button" class="line" id="toQr">번호 대신 휴대폰으로 QR 비추기</button>
+    <button type="button" class="line" id="toQr" hidden>번호 대신 휴대폰으로 QR 비추기</button>
   </form>
   <div id="pair" hidden><h2>휴대폰으로 QR 비추기</h2>
-    <div class="scan"><canvas id="pq" width="300" height="300" role="img" aria-label="휴대폰으로 비출 QR"></canvas><ol><li>휴대폰에서 <b>차량확인</b> 앱을 열어요.</li><li>차 번호를 비추듯이 카메라로 이 QR을 비춰요.</li><li>휴대폰에서 이 컴퓨터 이름을 누르면 바로 열려요.</li></ol></div>
+    <div class="scan"><canvas id="pq" width="300" height="300" role="img" aria-label="휴대폰으로 비출 QR"></canvas><ol><li>휴대폰에서 <b>차량확인</b> 앱을 열어요.</li><li>차 번호를 비추듯이 카메라로 이 QR을 비춰요.</li><li>휴대폰에서 이 컴퓨터 이름을 적으면 바로 열려요.</li></ol></div>
     <p class="err" id="pe2" role="alert" hidden></p>
     <button type="button" class="line" id="toNum">방 번호로 들어가기</button></div>
   <div id="hold" hidden><h2>휴대폰에서 수락을 눌러 주세요</h2><p>팀방을 만든 사람의 휴대폰에 <b id="hn"></b>이 들어오려 한다고 떠요. 아래 숫자가 휴대폰에 뜬 숫자와 같으면 수락해 주세요.</p><p class="sign" id="hs"></p><button type="button" class="line" id="hx">신청 취소</button></div>
@@ -330,7 +329,6 @@ async function push() { if (pushing || !dirty.size || !room) return; pushing = t
 const EC = { name: 'ECDH', namedCurve: 'P-256' }, sha = async b => new Uint8Array(await crypto.subtle.digest('SHA-256', b));
 async function shared(priv, pub) { const C = crypto.subtle, x = new Uint8Array(await C.deriveBits({ name: 'ECDH', public: await C.importKey('raw', un64(pub), EC, false, []) }, priv, 256)), t = T8.encode('carcheck-pair'), o = new Uint8Array(32 + t.length); o.set(x); o.set(t, 32); return lockOf(b64(await sha(o))); }
 const signOf = async pub => { const h = await sha(T8.encode(pub)); return String((h[0] * 256 + h[1]) % 90 + 10); };
-$('np').onclick = e => { if (e.target.tagName === 'BUTTON') { $('nn').value = e.target.textContent; $('nb').focus(); } };
 $('nb').oninput = () => { const v = $('nb').value.replace(/\D/g, '').slice(0, 6); $('nb').value = v.length > 3 ? v.slice(0, 3) + ' ' + v.slice(3) : v; };
 $('num').onsubmit = async e => { e.preventDefault(); const n = $('nb').value.replace(/\D/g, ''), name = $('nn').value.trim(), bad = t => { $('pe1').textContent = t; $('pe1').hidden = !t; }; if (!name) return bad('이 컴퓨터 이름을 적어 주세요.'); if (n.length !== 6) return bad('방 번호는 숫자 6자리예요.');
   bad(''); try { if (self.Notification?.permission === 'default') Notification.requestPermission(); } catch {} const b = $('num').querySelector('.main'); b.disabled = true;
