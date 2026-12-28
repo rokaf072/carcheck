@@ -44,5 +44,15 @@
  },
  "database": {
   "rules": "rules.json"
- }
+ },
+ "functions": [
+  {
+   "source": "functions",
+   "codebase": "bell",
+   "ignore": [
+    "node_modules",
+    ".git"
+   ]
+  }
+ ]
 }
