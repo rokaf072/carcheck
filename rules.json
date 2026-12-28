@@ -103,8 +103,8 @@
        ".validate": "data.exists() ? newData.val() === data.val() : newData.val() === auth.uid"
       },
       "to": {
-       ".write": "auth != null && root.child('rooms').child($rid).child('members').child(auth.uid).exists() && data.val() === 'p' && newData.val() === 'a'",
-       ".validate": "newData.val() === 'p' || newData.val() === 'a' || newData.val() === 't'"
+       ".write": "auth != null && root.child('rooms').child($rid).child('members').child(auth.uid).exists() && (data.val() === 'p' || data.val() === 'b') && newData.val() === 'a'",
+       ".validate": "newData.val() === 'p' || newData.val() === 'b' || newData.val() === 'a' || newData.val() === 't'"
       },
       "x": {
        ".validate": "newData.isString() && newData.val().length < 3000"

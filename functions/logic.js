@@ -7,7 +7,7 @@ const duty = ms => { const { min } = seoul(ms); return min >= OPEN && min < SHUT
 
 async function people(db, rid, bell, now) {
   const [push, members] = await Promise.all([db.get(`push/${rid}`), db.get(`rooms/${rid}/members`)]); const today = seoul(now).day;
-  return Object.entries(push || {}).filter(([uid, p]) => p && p.t && members?.[uid] && p.off !== today && (bell.to === 't' ? uid === bell.u : uid !== bell.u && (p.r === 'p' || bell.to === 'a'))).map(([uid, p]) => ({ uid, t: p.t }));
+  return Object.entries(push || {}).filter(([uid, p]) => p && p.t && members?.[uid] && p.off !== today && (bell.to === 't' ? uid === bell.u : uid !== bell.u && (bell.to === 'a' || p.r === bell.to))).map(([uid, p]) => ({ uid, t: p.t }));
 }
 async function tell(db, send, rid, id, bell, kind, list) {
   if (!list.length) return 0;
@@ -25,14 +25,14 @@ async function changed(db, send, rid, id, was, bell, now, sleep = ms => new Prom
   if (!was) {
     if (bell.to === 't') { await sleep(8000); await ring(db, send, rid, id, bell, now); await db.update({ [`rooms/${rid}/bells/${id}/end`]: now }); return 'test'; }
     if (!duty(now)) return 'night'; if (bell.end) return 'none';
-    await db.update({ [`alarm/${key}`]: bell.at }); await ring(db, send, rid, id, bell, now); return 'ring';
+    await db.update({ [`alarm/${key}`]: bell.at }); const n = await ring(db, send, rid, id, bell, now); await db.update({ [`rooms/${rid}/bells/${id}/n`]: n }); return 'ring';
   }
   if (bell.to === 't') return 'none';
   if (!was.end && bell.end) { await db.update({ [`alarm/${key}`]: null }); await tell(db, send, rid, id, bell, 'end', await people(db, rid, bell, now)); return 'end'; }
   if (bell.end || !duty(now)) return 'none';
   if (!was.take && bell.take) { await tell(db, send, rid, id, bell, 'take', (await people(db, rid, bell, now)).filter(p => p.uid !== bell.take.u)); return 'take'; }
   if (was.take && !bell.take) { await ring(db, send, rid, id, bell, now); return 'again'; }
-  if (was.to === 'p' && bell.to === 'a' && !bell.take) { const push = await db.get(`push/${rid}`); await ring(db, send, rid, id, bell, now, p => push?.[p.uid]?.r === 'b'); return 'help'; }
+  if (was.to !== 'a' && bell.to === 'a' && !bell.take) { const push = await db.get(`push/${rid}`); const n = await ring(db, send, rid, id, bell, now, p => push?.[p.uid]?.r !== was.to); await db.update({ [`rooms/${rid}/bells/${id}/n`]: (bell.n || 0) + n }); return 'help'; }
   return 'none';
 }
 
