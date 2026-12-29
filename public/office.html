@@ -210,7 +210,9 @@ button.ye,.act .ye{background:var(--sign);color:#fff;font-weight:800;border:0;bo
 @media(prefers-reduced-motion:reduce){#desk[open],#warn[open],#back[open],#qb,.list li.new{animation:none}}.calm #desk[open],.calm #warn[open],.calm #back[open],.calm #qb{animation:none}
 @media(min-width:1181px){.g{grid-template-columns:154px minmax(112px,.8fr) 96px minmax(172px,.9fr) minmax(250px,2fr)!important;gap:12px!important}}@media(min-width:1181px) and (max-width:1500px){.g .el{font-size:19px}}
 #perm{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;background:var(--ye);color:var(--yei);border-left:7px solid light-dark(#d9a93a,#c79a3a);border-radius:12px;padding:12px 18px;margin-bottom:10px;font-size:18px}#perm[hidden]{display:none}#perm b{font-size:21px}#perm span{flex:1;min-width:240px}#perm button{background:var(--sign);color:#fff;border:0;border-radius:10px;height:44px;padding:0 20px;font-size:18px;font-weight:800}
-#mini{white-space:nowrap}</style>
+#mini{white-space:nowrap}#qs{display:block;width:100%;text-align:left;background:var(--ye);color:var(--yei);border-left:7px solid light-dark(#d9a93a,#c79a3a);border-radius:12px;font-size:23px;font-weight:800;padding:15px 20px;margin-bottom:10px}#qs[hidden]{display:none}
+#talkb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}#talkb:has(>:not([hidden])){margin-bottom:10px}#walk{font-size:20px;font-weight:700;padding:9px 16px;border-radius:12px;background:var(--card);border-left:6px solid light-dark(#2b7a50,#5fb488)}#walk[hidden]{display:none}#qh{font-size:18px}
+#talk{width:min(820px,94vw);max-width:94vw}#talk>div{width:auto;max-height:86vh;display:flex;flex-direction:column;gap:12px}#tkl{overflow:auto;display:flex;flex-direction:column;gap:10px}#talk .an{margin:8px 0 0;font-size:20px;font-weight:700}#talk .an.wt{color:light-dark(#8a6100,#e9c46a)}#talk .sd{margin:4px 0 0;font-size:18px;font-weight:700;color:light-dark(#2b7a50,#7fcfa3)}#talk .sd.no1{color:inherit;opacity:.8;font-weight:400}</style>
 </head>
 <body>
 <header>
@@ -244,6 +246,8 @@ button.ye,.act .ye{background:var(--sign);color:#fff;font-weight:800;border:0;bo
 <main id="room" hidden>
   <section aria-label="상황판">
     <button type="button" id="qb" hidden></button>
+    <button type="button" id="qs" hidden></button>
+    <div id="talkb"><span id="walk" role="status" hidden></span><button type="button" class="line" id="qh" hidden></button></div>
     <button type="button" id="sb" hidden></button>
     <div id="bells" role="status" hidden></div>
     <div id="perm" hidden><b></b><span></span><button type="button"></button></div>
@@ -307,6 +311,7 @@ button.ye,.act .ye{background:var(--sign);color:#fff;font-weight:800;border:0;bo
   <div class="row"><button type="button" class="line edit" id="oa">휴대폰으로 조사요청</button><button type="button" class="line edit" id="of">허용차 (시간 제한 없음)</button><button type="button" class="main" id="oc">닫기</button></div>
 </div></dialog>
 
+<dialog id="talk"><div><h2>오늘 현장과 주고받은 요청</h2><div id="tkl"></div><button type="button" class="main" id="tkx">닫기</button></div></dialog>
 <dialog id="desk"><div><h2 id="qt"></h2><div id="ql"></div><button type="button" class="line" id="qx">나중에 답하기</button></div></dialog>
 
 
@@ -447,7 +452,7 @@ async function take(o, my) {
   const rows = !d ? [] : path ? [[path, d]] : Object.entries(d), L = lock, first = !base.size; let hit = false, xls = false;
   for (let i = 0; i < rows.length; i += 200) { await Promise.all(rows.slice(i, i + 200).map(async ([s, v]) => { if (!v?.v) return; if (v.t > cursor) cursor = v.t; const t = await L.open(v.v, room.rid + s); if (!t || my !== turn) return;
       let j; try { j = JSON.parse(t); } catch { return; } const [k, m, by, c] = j; if (opt.keep && typeof k === 'string') keep(k, c, by); if (typeof k !== 'string' || !'sapzfeclkqgh'.includes(k[0]) || old(k)) return; const b = base.get(k); if (b && (b.m > m || (b.m === m && b.j === c))) return;
-      let a = null; const was = b?.a; if (c !== null) try { a = JSON.parse(c); if (!Array.isArray(a)) return; if (k[0] === 'c' || k[0] === 'l') { if (old(k, a)) { base.delete(k); return; } a = k[0] === 'c' ? [a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10]] : a.slice(0, 3); } } catch { return; } base.set(k, { j: 'cl'.includes(k[0]) && a ? JSON.stringify(a) : c, a, m, by: String(by).slice(0, 20) }); dirty.delete(k); if (!first && k[0] === 'a' && b?.j !== c && by !== room?.name) { fresh.set(k, Date.now()); setTimeout(draw, 8200); } if (!first && live && k[0] === 'a' && a?.[2] && was && was[2] !== a[2]) back(k, a, String(by)); if (k[0] === 'q') askSoon(); if (k[0] === 'g' || k[0] === 'h') xls = true; hit = true; })); if (my !== turn) return; }
+      let a = null; const was = b?.a; if (c !== null) try { a = JSON.parse(c); if (!Array.isArray(a)) return; if (k[0] === 'c' || k[0] === 'l') { if (old(k, a)) { base.delete(k); return; } a = k[0] === 'c' ? [a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8], a[9], a[10]] : a.slice(0, 3); } } catch { return; } base.set(k, { j: 'cl'.includes(k[0]) && a ? JSON.stringify(a) : c, a, m, by: String(by).slice(0, 20) }); dirty.delete(k); if (!first && k[0] === 'a' && b?.j !== c && by !== room?.name) { fresh.set(k, Date.now()); setTimeout(draw, 8200); } if (!first && live && k[0] === 'a' && a?.[2] && was && was[2] !== a[2]) back(k, a, String(by)); if (k[0] === 'q') { askSoon(); if (!first && live && a?.[9] && !was?.[9]) said(k, a, String(by)); } if ('qp'.includes(k[0])) { clearTimeout(talkDraw.t); talkDraw.t = setTimeout(talkDraw, 300); } if (k[0] === 'g' || k[0] === 'h') xls = true; hit = true; })); if (my !== turn) return; }
   if (!live) net(true); if (hit) { seenV++; draw(); saveSoon(); } if (xls) gate(); if (dirty.size) push();
 }
 let due = 0; const saveSoon = () => { if (!due) due = setTimeout(() => { due = 0; for (const [k, v] of base) if (old(k, v.a) || (!v.a && !dirty.has(k) && 'cl'.includes(k[0]) && !(k[0] === 'c' && k.split('|')[2] >= stamp(now() - 2 * 864e5).slice(0, 10)))) base.delete(k); if (room) store('office-base3', { cursor, rid: room.rid, rows: [...base].map(([k, v]) => [k, v.j, v.m, v.by]), dirty: [...dirty.keys()] }); }, 4000); };
@@ -526,7 +531,7 @@ function sights() { const d = days(), sig = base.size + '/' + seenV + '/' + d.jo
 const sight = p => { const l = (sights().by.get(p.slice(-4)) || []).filter(x => same(x.p, p)); return l.length === 1 ? l[0] : null; };
 /* 요청에 입차시간이 없으면 처음 본 시각부터 셈 */
 function timed(v) { const a = v.a; if (a[6]) return v; { const w = parkOf(a[0]); if (w && (parked(a) || a[3] > w[1])) { const b = [...a]; while (b.length < 7) b.push(''); b[6] = w[1]; return { ...v, a: b }; } } let f = ''; if (a[2] === '입차' && (a[5] || '').startsWith('다시 들어옴')) f = a[3]; else { const s = sight(a[0]); f = !s ? '' : a[2] === '출차' ? (s.dawn < a[3] ? s.dawn : '') : s.first; } if (!f) return v; const b = [...a]; while (b.length < 7) b.push(''); b[6] = f; return { ...v, a: b, sn: true }; }
-const NAME = { 구두: '구두 요청', 상가: '상가 손님' };
+const NAME = { 구두: '구두 요청', 상가: '상가 손님', 방문: '방문 차량' };
 /* 방문 명단에도 조사 요청에도 없는데 주차장에서 본 차. 휴대폰 앱과 같은 규칙 */
 function strangers() { const d = days(), seen = new Map(), ks = new Map(); for (const [k, v] of recs('k')) if (d.includes(k.split('|')[1]) && !(ks.get(v.a[0])?.[4] > v.a[4])) ks.set(v.a[0], v.a);
   const add = (p, z, f, l, by) => { if (!d.includes(f.slice(0, 10))) return; const k = ks.get(p); if (k?.[1] === '출차') { if (l <= k[4]) return; if (f <= k[4]) f = l; } const o = seen.get(p); seen.set(p, o ? { ...o, z: l >= o.l ? z || o.z : o.z || z, f: f < o.f ? f : o.f, l: l > o.l ? l : o.l } : { p, z, f, l, by, k: k && k[1] !== '출차' ? k : null }); };
@@ -955,17 +960,28 @@ function play(name) { try { ac ??= new AudioContext(); ac.resume(); tune(ac, nam
 function beep() { play(opt.s1 || 'control'); }
 
 /* ---------- 현장에서 온 확인 요청 ---------- */
-const QUICK = [['방문 차량이에요', ''], ['구두 요청 있었어요', '구두'], ['상가 손님이에요', '상가'], ['출차시켜 주세요', '']];
+const QUICK = [['방문 차량이에요', '방문'], ['구두 요청 있었어요', '구두'], ['상가 손님이에요', '상가'], ['출차시켜 주세요', '']];
 let qseen = new Set(), qlater = 0, qsig = '';
 const waitingQ = () => { const d = days(); return recs('q').filter(([k, v]) => !v.a[4] && d.includes(k.split('|')[1].slice(0, 10))).sort(([a], [b]) => a < b ? -1 : 1); };
 const askSoon = () => { clearTimeout(askSoon.t); askSoon.t = setTimeout(asked, 250); };
 /* 이 차에 대해 이미 아는 것 */
 function knows(p) { const c = recs('c').find(([, v]) => v.a[0] && (!v.a[2] || days().includes(v.a[2])) && same(flat(v.a[0]), p)); if (c) return '방문 명단에 있어요 · ' + [c[1].a[5], c[1].a[6]].filter(Boolean).join(' · '); const a = (current()?.list || []).find(([, v]) => same(v.a[0], p)); if (a) return '조사 요청에 있어요'; { const x = pass1(p); if (x) return (okCar(x) ? '허용차예요 · ' : '정기권 차예요 · ') + passText(x); } if (okFree(p)) return '허용차량이에요'; if (isPass(p)) return '정기권 차예요'; const s = recs('p').map(([, v]) => v.a).filter(x => x[2] === p && days().includes(x[0].slice(0, 10))).sort((x, y) => x[0] < y[0] ? -1 : 1)[0]; return '방문 명단에 없어요' + (s ? ` · ${s[0].slice(11, 16)}부터 보였어요` : ''); }
-function reply(ks, text, how) { text = text.trim(); if (!text) return; const t = stamp(), d = days(), dd = d.reduce((a, b) => a > b ? a : b); for (const k of ks) { const v = base.get(k); if (!v?.a || v.a[4]) continue; const a = [...v.a]; a[4] = text.slice(0, 60); a[5] = room.name; a[6] = t; if (how) set(`k|${dd}|${a[0]}`, [a[0], how, '', '', t]); set(k, a); } asked(); }
+function reply(ks, text, how) { text = text.trim(); if (!text) return; const t = stamp(), d = days(), dd = d.reduce((a, b) => a > b ? a : b), told = {}; for (const k of ks) { const v = base.get(k); if (!v?.a || v.a[4]) continue; const a = [...v.a]; a[4] = text.slice(0, 60); a[8] = a[9] = ''; a[7] ??= ''; a[5] = room.name; a[6] = t; if (how) set(`k|${dd}|${a[0]}`, [a[0], how, '', '', t]); set(k, a); if (a[7]) (told[a[7]] ??= []).push([a[0], a[1], a[4]]); } asked(); for (const [u, l] of Object.entries(told)) backSend(u, l, room); talkDraw(); }
+/* 물어본 사람 휴대폰에만 알림. 앱이 닫혀 있어도 뜸 */
+async function backSend(u, l, r) { const id = Date.now().toString(36) + [...crypto.getRandomValues(new Uint8Array(5))].map(x => (x % 36).toString(36)).join(''), x = await lock.shut(JSON.stringify([r.name, l.slice(0, 40)]), `${r.rid}|back|${id}`);
+  for (let n = 0; n < 4; n++) try { await patch(`rooms/${r.rid}/backs/${id}`, { at: NOW, u: me.uid, w: u, x }); return; } catch (e) { if (e.code && n) return; await new Promise(f => setTimeout(f, 1500 * (n + 1))); } }
+/* 오늘 현장과 주고받은 것 */
+const talks = () => { const d = days(); return recs('q').filter(([k]) => d.includes(k.split('|')[1].slice(0, 10))).sort(([a], [b]) => a < b ? 1 : -1); };
+let saids = [];
+function said(k, a, by) { if (a[9] === '알겠어요') toast(`${a[3] || by}님이 답을 봤어요 · ${label(a[0])}`); else if (a[9] !== '다시 물어봄') { saids = saids.filter(x => x !== k).concat(k); if (!opt.mute) ding(); popup(`${a[3] || by}님: ${a[9]}`, `${label(a[0])} ${a[1]}`, 'said'); } talkDraw(); }
+function talkDraw() { if (!room) return; const l = talks(), b = $('qh'); b.hidden = !l.length; b.textContent = `현장과 주고받은 요청 ${l.length}건 보기`; saids = saids.filter(k => base.get(k)?.a); const s = $('qs'), a = saids.length ? base.get(saids[0]).a : null; s.hidden = !a; if (a) s.textContent = `${a[3]}님: ${a[9]} · ${label(a[0])}${a[1] ? ' · ' + a[1] : ''}${saids.length > 1 ? ` 외 ${saids.length - 1}건` : ''} · 눌러서 확인`;
+  if ($('talk').open) $('tkl').replaceChildren(...l.map(([k, v]) => { const x = v.a, r = el('div', 'qr'), t = el('div', 'top'), no = el('span', 'no', label(x[0])), pl = el('span', 'pl', [k.slice(13, 18), x[1] || '위치 모름', (x[3] || v.by) + '님이 물어봄'].join(' · ')); dress(no, x[0]); if (x[2]) pl.append(el('small', '', '현장: ' + x[2])); t.append(no, pl); r.append(t, el('p', 'an' + (x[4] ? '' : ' wt'), x[4] ? `답: ${x[4]} · ${x[5]} ${(x[6] || '').slice(11, 16)}` : '아직 답을 안 했어요')); if (x[9]) r.append(el('p', 'sd', `${x[3]}님: ${x[9]} · ${(x[8] || '').slice(11, 16)}`)); else if (x[4] && x[7]) r.append(el('p', 'sd no1', '현장에서 아직 안 봤어요')); if (!x[4] && !opt.view) r.append(answers([k])); return r; }));
+  const t = now(), w = {}; for (const [, v] of recs('p')) { const a = v.a, m = a[4] || a[0]; if (!days().includes(m.slice(0, 10)) || v.by === room.name) continue; const o = w[v.by] ??= { at: '', z: '' }; if (m > o.at) { o.at = m; o.z = a[1]; } } const go = Object.entries(w).filter(([, o]) => t - new Date(o.at) < 6e5), g = $('walk'); g.hidden = !go.length; if (go.length) { const ps = new Set(recs('p').filter(([, v]) => days().includes((v.a[4] || v.a[0]).slice(0, 10))).map(([, v]) => v.a[2])), un = strangers().filter(x => ps.has(x.p ?? x.a?.[0]) && !(x.k?.[1])).length; g.textContent = `${go.map(([n, o]) => `${n}님이 ${o.z ? o.z + '에서 ' : ''}`).join(', ')}차량 조사 중 · 오늘 ${ps.size}대${un ? ` · 모르는 차 ${un}대` : ''}`; } }
+$('qh').onclick = () => { $('talk').showModal(); talkDraw(); }; $('tkx').onclick = () => $('talk').close(); $('qs').onclick = () => { saids = []; $('talk').showModal(); talkDraw(); }; setInterval(talkDraw, 15000);
 function answers(ks) { const w = el('div', 'do'); for (const [t, h] of QUICK) { const b = el('button', '', t); b.type = 'button'; b.onclick = () => reply(ks, t, h); w.append(b); } const f = el('form'), i = el('input'), b = el('button', '', '보내기'); i.maxLength = 60; i.placeholder = '직접 답하기'; i.setAttribute('aria-label', '직접 답하기'); f.append(i, b); f.onsubmit = e => { e.preventDefault(); reply(ks, i.value); }; w.append(f); return w; }
 function asked() { if (!room) return; const l = waitingQ(), n = l.length, d = $('desk'); $('qb').hidden = !n; if (!n) { if (d.open) d.close(); qsig = ''; return; }
   const who = [...new Set(l.map(([, v]) => v.a[3] || v.by))], name = who.length > 1 ? `${who[0]}님 외 ${who.length - 1}명` : `${who[0]}님`; $('qb').textContent = `확인 요청 ${n}대 · ${name}이 답을 기다려요 · 눌러서 답하기`;
-  const neu = l.filter(([k]) => !qseen.has(k)); if (neu.length) { neu.forEach(([k]) => qseen.add(k)); qlater = Date.now(); if (!opt.mute) beep(); popup(`${name}이 확인 요청을 보냈어요`, l.slice(0, 4).map(([, v]) => `${label(v.a[0])} ${v.a[1]}`).join('\n'), 'desk'); }
+  const neu = l.filter(([k]) => !qseen.has(k)); if (neu.length) { neu.forEach(([k]) => qseen.add(k)); if (Date.now() - qlater > (d.open ? 3e4 : 2500)) { qlater = Date.now(); if (!opt.mute) beep(); } popup(`${name}이 확인 요청을 보냈어요`, l.slice(0, 4).map(([, v]) => `${label(v.a[0])} ${v.a[1]}`).join('\n'), 'desk'); }
   const sig = l.map(([k, v]) => k + v.j).join(); if (sig !== qsig) { qsig = sig; $('qt').textContent = `${name}이 확인 요청을 보냈어요 (${n}대)`; const ks = l.map(([k]) => k);
     const rows = l.map(([k, v]) => { const r = el('div', 'qr'), t = el('div', 'top'), no = el('span', 'no', label(v.a[0])), pl = el('span', 'pl', [v.a[1] || '위치 모름', k.slice(13, 18), (v.a[3] || v.by) + '님'].join(' · ')); dress(no, v.a[0]); if (v.a[2]) pl.append(el('small', '', '메모: ' + v.a[2])); pl.append(el('small', '', knows(v.a[0]))); t.append(no, pl); r.append(t); if (!opt.view) r.append(answers([k])); return r; });
     if (n > 1 && !opt.view) { const r = el('div', 'qr all'); r.append(el('b', '', `${n}대에 한꺼번에 답하기`), answers(ks)); rows.unshift(r); } $('ql').replaceChildren(...rows); }

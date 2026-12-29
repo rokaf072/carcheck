@@ -140,6 +140,27 @@
               ".validate": false
             }
           }
+        },
+        "backs": {
+          "$id": {
+            ".write": "auth != null && root.child('rooms').child($rid).child('members').child(auth.uid).exists() && !data.exists() && newData.exists()",
+            ".validate": "$id.matches(/^[a-z0-9]{8,24}$/) && newData.hasChildren(['at','u','w','x'])",
+            "at": {
+              ".validate": "newData.val() === now"
+            },
+            "u": {
+              ".validate": "newData.val() === auth.uid"
+            },
+            "w": {
+              ".validate": "newData.isString() && root.child('rooms').child($rid).child('members').child(newData.val()).exists()"
+            },
+            "x": {
+              ".validate": "newData.isString() && newData.val().length < 6000"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
         }
       }
     },

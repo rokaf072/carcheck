@@ -10,5 +10,6 @@ async function send(tokens, data) {
   return dead;
 }
 exports.bell = onValueWritten({ ref: '/rooms/{rid}/bells/{id}', instance: 'carcheck-desk-default-rtdb', timeoutSeconds: 60 }, e => logic.changed(db, send, e.params.rid, e.params.id, e.data.before.val(), e.data.after.val(), Date.now()));
+exports.back = onValueWritten({ ref: '/rooms/{rid}/backs/{id}', instance: 'carcheck-desk-default-rtdb', timeoutSeconds: 60 }, e => logic.answered(db, send, e.params.rid, e.params.id, e.data.after.val()));
 exports.minute = onSchedule({ schedule: '* 6-19 * * *', timeZone: 'Asia/Seoul', timeoutSeconds: 50, retryCount: 0 }, async () => { await logic.tick(db, send, Date.now()); });
 exports.night = onSchedule({ schedule: '10 3 * * *', timeZone: 'Asia/Seoul' }, async () => { await logic.sweep(db, Object.keys(await db.get('push') || {}), Date.now()); });

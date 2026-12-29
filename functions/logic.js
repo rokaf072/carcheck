@@ -52,6 +52,9 @@ async function tick(db, send, now) {
   }
   return did;
 }
+/** 상황실이 답함: 물어본 사람 휴대폰에만. 보낸 뒤 줄은 지움. 물어본 사람은 일하는 중이니 시간을 안 가림 */
+async function answered(db, send, rid, id, b) { if (!b || !b.w) return 'none'; const [p, m] = await Promise.all([db.get(`push/${rid}/${b.w}`), db.get(`rooms/${rid}/members/${b.w}`)]); const gone = { [`rooms/${rid}/backs/${id}`]: null };
+  if (p?.t && m) { const dead = await send([p.t], { k: 'back', rid, id, at: String(b.at), to: 'q', u: b.u, x: b.x }); if (dead.includes(p.t)) gone[`push/${rid}/${b.w}`] = null; } await db.update(gone); return p?.t && m ? 'back' : 'none'; }
 /** 이틀 지난 알람 줄 치우기 */
 async function sweep(db, rooms, now) { const gone = {}; for (const rid of rooms) for (const [id, b] of Object.entries(await db.get(`rooms/${rid}/bells`) || {})) if (now - (b?.at || 0) > 2 * 864e5) gone[`rooms/${rid}/bells/${id}`] = null; if (Object.keys(gone).length) await db.update(gone); return Object.keys(gone).length; }
-module.exports = { changed, tick, sweep, duty, seoul };
+module.exports = { answered, changed, tick, sweep, duty, seoul };
