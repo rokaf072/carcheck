@@ -32,6 +32,8 @@ async function changed(db, send, rid, id, was, bell, now, sleep = ms => new Prom
   if (bell.end || !duty(now)) return 'none';
   if (!was.take && bell.take) { await tell(db, send, rid, id, bell, 'take', (await people(db, rid, bell, now)).filter(p => p.uid !== bell.take.u)); return 'take'; }
   if (was.take && !bell.take) { await ring(db, send, rid, id, bell, now); return 'again'; }
+  // 울리는 중에 차가 더해짐: 맡은 사람이 있으면 그 사람에게만 짧게, 없으면 울리던 알람의 내용만 바뀜(소리는 새로 안 남)
+  if (was.x !== bell.x && bell.to === was.to) { const l = await people(db, rid, bell, now); if (bell.take) { await tell(db, send, rid, id, bell, 'add', l.filter(p => p.uid === bell.take.u)); return 'add'; } await tell(db, send, rid, id, bell, 'ring', l.filter(p => !bell.ok?.[p.uid])); return 'more'; }
   if (was.to !== 'a' && bell.to === 'a' && !bell.take) { const push = await db.get(`push/${rid}`); const n = await ring(db, send, rid, id, bell, now, p => push?.[p.uid]?.r !== was.to); await db.update({ [`rooms/${rid}/bells/${id}/n`]: (bell.n || 0) + n }); return 'help'; }
   return 'none';
 }
